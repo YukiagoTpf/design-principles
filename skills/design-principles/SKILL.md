@@ -6,27 +6,27 @@ license: MIT
 
 # 视觉设计原理
 
-只写原理和数值，不指定风格。风格由内容、受众和媒介决定。
+这里是参考资料：原理、数值、例子和各种做法的得失。用哪些、做成什么样，由你按内容、受众和媒介判断。
 
-先读下面的主干，再沿树只取用得上的叶子。每片叶子独立成篇，开头写着什么时候读。一次任务通常 4–8 片就够。
+主干是最常用的几条，细节在树上。每片叶子独立成篇，开头写着什么时候读，按需取用。
 
 ## 主干
 
-1. **先排优先级**。定下受众、媒介和唯一的主角，再动手。目的变了，版式就该变。
-2. **官网、产品页、海报先想画面，再写代码**。需求没说长什么样时，最先冒出来的多半是"米色底、左边标题、右边圆角产品图"，做什么都是它。从产品本身的数值、单元或规律里找一个能撑满首屏的图形，见 [visual-idea](references/emphasis/visual-idea.md)。
-3. **先有秩序，再加变化**。对齐和分组立住后，只让一个主角破格。处处强调等于没有强调。
+1. **版式跟着优先级走**。受众、媒介和主角不同，合适的版式就不同。
+2. **首屏的画面可以来自产品本身**：它测的数值、组成它的单元、使用前后的变化、行业里的专业图。例子和常见构图的得失见 [visual-idea](references/emphasis/visual-idea.md)。
+3. **变化靠秩序衬出来**。对齐和分组立住，破格的那一个才显眼；处处强调等于没有强调。
 4. **距离表达关系**：组内 < 条目之间 < 模块之间。
 5. **看得清靠明度差，先看见靠鲜艳**。正文、表格、图表先保证前者；整页转灰度就能检查。
 6. **颜色乱，多半是明度和纯度在乱**，不是颜色太多。锁住一个色调再换色相。
 7. **版式、字体、配色、图像指向同一种气质**。风格不像，通常是其中一项在唱反调。
-8. **没有好照片，就用真实内容当主角**：界面、数据、代码、大字。不要用简陋图形冒充照片。
+8. **没有好照片时，真实内容也能当主角**：界面、数据、代码、大字。用简陋图形拼出来的"照片"，读者一眼就看出是占位图。
 9. **印刷的毫米和磅值不能直接当像素**。比例和规律可以搬，数值以真实渲染为准。
 
 ## 从哪里进树
 
-**做新东西**，按要交付的东西起步，再按需要加叶子：
+**做新东西**，这些叶子和要交付的东西最相关：
 
-| 要做 | 先读 |
+| 要做 | 相关叶子 |
 | --- | --- |
 | 数据看板、监控 | `medium/web-page` `data/engineering-charts` `data/wide-tables` `color/legibility` |
 | 数据报告 | `data/charts` `data/tables` `medium/long-form` `styles/trustworthy` |
@@ -52,7 +52,7 @@ license: MIT
 - [balance-and-proportion](references/layout/balance-and-proportion.md)：视觉重量、对称、分栏比例
 
 ### emphasis 强调
-- [visual-idea](references/emphasis/visual-idea.md)：官网和海报的首屏画面从哪来
+- [visual-idea](references/emphasis/visual-idea.md)：首屏画面从哪来，常见构图的得失
 - [scale-contrast](references/emphasis/scale-contrast.md)：标题和正文差多大、字级阶梯
 - [focal-point](references/emphasis/focal-point.md)：八种制造焦点的办法、按钮放哪
 - [expressive-techniques](references/emphasis/expressive-techniques.md)：动感、抠图、质感、减法，以及何时失控
@@ -96,7 +96,7 @@ license: MIT
 - [season-and-age](references/styles/season-and-age.md)：四季、年龄、轻重、绚丽与朴素
 
 ### medium 媒介
-- [web-page](references/medium/web-page.md)：网页、窄屏、交付前检查
+- [web-page](references/medium/web-page.md)：网页、窄屏、截图里容易看出的问题
 - [poster](references/medium/poster.md)：海报与活动主图
 - [slides-and-briefs](references/medium/slides-and-briefs.md)：PPT、打印简报
 - [long-form](references/medium/long-form.md)：专题、书籍、技术文档
