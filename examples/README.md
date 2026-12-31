@@ -2,7 +2,17 @@
 
 产品均为虚构。每个案例是一个 HTML 文件，可离线打开。
 
-下面两个只给了一句需求：“给一款降噪耳机做一个产品官网”“给一款手冲咖啡电子秤做一个产品官网”。
+这个 skill 只给依据，不规定做法（Context, not control），所以效果比较依赖模型本身：模型能力越强，越能用好它。同一句需求换个模型，结果会不一样。
+
+## 对半，折叠自行车
+
+Claude Opus 5.6 用 1.2.0 版做的，只给了一句需求：“给一款折叠自行车做一个产品官网”。拖动滑块把车折起来，右边显示腾出多少厘米。
+
+[在线打开](https://yukiagotpf.github.io/design-principles/examples/folding-bike.html) · [源文件](folding-bike.html)
+
+[![对半，折叠自行车](../assets/folding-bike.jpg)](https://yukiagotpf.github.io/design-principles/examples/folding-bike.html)
+
+其余案例用的是更早的版本。下面两个也只给了一句需求：“给一款降噪耳机做一个产品官网”“给一款手冲咖啡电子秤做一个产品官网”。
 
 ## 止水 S1，降噪耳机
 

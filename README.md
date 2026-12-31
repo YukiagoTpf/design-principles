@@ -4,6 +4,8 @@
 
 视觉设计 skill。让编程助手做网页、海报、PPT、表格和图表时，有版式、字体、配色方面的原理和数值可查。
 
+只给依据，不规定做法（Context, not control）。做得好不好比较依赖模型本身，模型能力越强，越能用好它。
+
 [看案例](examples/README.md) · [看内容目录](skills/design-principles/SKILL.md)
 
 ## 安装

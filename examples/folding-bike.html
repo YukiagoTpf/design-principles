@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对半 16 寸折叠自行车</title>
+<meta name="description" content="对半，16 寸折叠自行车。折后长 74 厘米，重 10.8 公斤，¥4,680。">
+<style>
+:root{--pink:#f3b4c5;--ink:#35101d;--sky:#cbe4ee;--white:#fffafa;--red:#d3281e;--frame:#d3281e;--pad:clamp(20px,3.4vw,56px);
+--num:"DIN Alternate",Bahnschrift,"Avenir Next","Helvetica Neue",Arial,sans-serif;
+--sans:"Avenir Next","Helvetica Neue",Arial,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.75 var(--sans);color:var(--ink);background:var(--white);line-break:strict;-webkit-font-smoothing:antialiased}
+svg{display:block}a{color:inherit}
+h1,h2,h3{line-height:1.2;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.02em}
+h3{font-size:22px}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
+section{padding:clamp(72px,9vw,128px) var(--pad)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-block;font:700 17px/1 var(--sans);padding:17px 26px;border:0;background:var(--ink);color:var(--white);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red)}
+
+.hero{position:relative;height:max(640px,min(100vh,980px));background:var(--pink);overflow:hidden;padding:0}
+.nav{position:absolute;z-index:3;top:0;left:0;padding:22px var(--pad);display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;padding:4px 0}.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stage{position:absolute;inset:0 0 112px}
+.stage svg{width:100%;height:100%}
+.copy{position:absolute;z-index:2;left:var(--pad);bottom:160px;width:min(31vw,440px)}
+h1{font-size:min(15.5vw,27vh,250px);line-height:.95;letter-spacing:-.06em;margin:0 0 .16em -.05em;white-space:nowrap}
+.copy p{font-size:20px;line-height:1.65;margin-bottom:26px}
+.buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.buy .n{font-size:28px;line-height:1}
+.ctl{position:absolute;z-index:2;left:0;right:0;bottom:0;height:112px;background:var(--ink);color:var(--white);padding:0 var(--pad);display:flex;align-items:center;gap:28px}
+.ctl button{font:700 17px/1 var(--sans);background:var(--pink);color:var(--ink);border:0;padding:16px 24px;cursor:pointer;white-space:nowrap}
+.ctl button:hover{background:var(--white)}
+.ctl output{white-space:nowrap;font-size:16px;min-width:250px;text-align:right}
+.ctl output b{font:700 30px/1 var(--num);font-variant-numeric:tabular-nums;margin:0 3px 0 6px}
+input[type=range]{flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(var(--pink),var(--pink)) center/100% 3px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:44px;background:var(--white);border:0}
+input[type=range]::-moz-range-thumb{width:30px;height:44px;background:var(--white);border:0;border-radius:0}
+
+.steps{display:flex;align-items:flex-end;margin-top:52px;border-bottom:3px solid var(--ink)}
+.steps svg{width:100%;height:auto}
+.cap{display:flex;margin-top:22px}
+.cap>div{padding-right:28px}
+.w0{flex:1500 1 0;min-width:0}.w1{flex:860 1 0;min-width:0}
+.cap p{font-size:16px;line-height:1.7;margin-top:6px}
+.plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(72px,8vw,120px)}
+.plan svg{width:100%;height:auto}
+.plan p{margin-top:14px}
+
+.fit{background:var(--ink);color:var(--white)}
+.fits{display:flex;gap:0;align-items:flex-end;margin-top:40px}
+.fits figure{min-width:0}.fits svg{width:100%;height:auto}
+.fits figcaption{border-top:3px solid var(--pink);padding:20px 32px 0 0;min-height:150px}
+.fits p{font-size:16px;margin-top:6px}
+
+.spec{background:var(--sky);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:baseline;padding:13px 0;border-bottom:1px solid #35101d40;font-weight:400}
+th{width:32%;font-weight:700}
+tr.k td{font:700 30px/1.2 var(--num)}tr.k small{font:400 16px var(--sans);margin-left:4px}
+
+.order{background:var(--pink);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px clamp(32px,6vw,96px);align-items:end}
+.order svg{width:100%;height:auto}
+.price{font:700 clamp(72px,8.4vw,124px)/1 var(--num);letter-spacing:-.03em;margin:18px 0 20px}
+fieldset{border:0;padding:0;margin:26px 0}legend{font-weight:700;margin-bottom:10px;padding:0}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border:2px solid #35101d50;cursor:pointer;font-size:16px;line-height:1.4}
+.sw label:has(:checked){border-color:var(--ink);background:var(--white)}
+.sw label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.sw input{position:absolute;opacity:0}.sw i{width:28px;height:28px;border:1px solid var(--ink)}
+#msg{margin-top:16px;font-size:16px;min-height:3.5em}
+footer{background:var(--ink);color:var(--white);padding:30px var(--pad);font-size:15px;display:flex;justify-content:space-between;gap:10px 32px;flex-wrap:wrap}
+
+@media(max-width:820px){
+ body{font-size:16px}
+ .hero{height:auto;padding-top:76px}
+ .nav{gap:22px;padding-top:18px}
+ .copy{position:static;width:auto;padding:0 var(--pad)}
+ h1{font-size:44vw}
+ .copy p{font-size:18px;margin-bottom:20px}
+ .stage{position:relative;inset:auto;height:84vw;margin-top:12px}
+ .ctl{position:relative;height:auto;flex-wrap:wrap;gap:8px 16px;padding-top:18px;padding-bottom:18px;justify-content:space-between}
+ .ctl input{flex:1 0 100%;order:-1}.ctl output{min-width:0;font-size:14px}.ctl output b{font-size:23px}.ctl button{padding:14px 16px}
+ .steps,.cap{display:contents}
+ #fold{display:grid;grid-template-columns:57fr 43fr;column-gap:16px;row-gap:28px;align-items:end}
+ #fold h2,#fold .lead,#fold .plan{grid-column:1/-1}
+ .steps svg{border-bottom:3px solid var(--ink)}
+ .steps .w0,.cap .w0{grid-column:1/-1}.cap>div{padding:0}
+ .steps .w0{order:1}.cap .w0{order:2}.steps .s1{order:3}.cap .s1{order:4}.steps .s2{order:5}.cap .s2{order:6}.steps .s3{order:7}.cap .s3{order:8}.plan{order:9}
+ .plan,.spec,.order{grid-template-columns:minmax(0,1fr)}
+ .plan{margin-top:36px}
+ .fits{display:block}.fits figure+figure{margin-top:36px}.fits figcaption{min-height:0;padding-right:0}
+}
+</style></head><body>
+<main>
+<section class="hero" id="top">
+ <nav class="nav" aria-label="主导航"><a href="#fold">折叠</a><a href="#fit">收纳</a><a href="#spec">规格</a><a href="#order">购买</a></nav>
+ <div class="copy"><h1>对半</h1>
+ <p>16 寸折叠自行车。<br>车架从正中合拢，前后轮并到一起，<span class="nb">折后长 74 厘米。</span></p>
+ <div class="buy"><a class="btn" href="#order">预约试骑</a><span class="n">¥4,680</span></div></div>
+ <div class="stage"><svg id="hero" role="img" aria-label="对半折叠自行车侧视图，可用下方滑杆折叠"></svg></div>
+ <div class="ctl"><button id="play" type="button">折起来</button><input id="rng" type="range" min="0" max="1000" value="0" aria-label="折叠进度"><output id="out" for="rng"></output></div>
+</section>
+
+<section id="fold"><h2>12 秒折好，分三步</h2>
+ <div class="steps"><svg class="w0" data-s="0,0,0"></svg><svg class="w1 s1" data-s="1,0,0"></svg><svg class="w1 s2" data-s="1,1,0"></svg><svg class="w1 s3" data-s="1,1,1"></svg></div>
+ <div class="cap">
+ <div class="w0"><h3>骑行状态</h3><p>长 142 厘米，高 102 厘米。</p></div>
+ <div class="w1 s1"><h3>合车架</h3><p>松开主梁卡扣，前半车向后转 180°。约 5 秒。</p></div>
+ <div class="w1 s2"><h3>放车把</h3><p>打开立管底部的扳手，车把向外侧放倒。约 3 秒。</p></div>
+ <div class="w1 s3"><h3>降座管</h3><p>松开座管夹，把车座压到底，高度降到 62 厘米。约 4 秒。</p></div></div>
+ <div class="plan"><svg id="plan" viewBox="-270 -110 1540 1150" role="img" aria-label="折叠过程俯视图，前轮扫过半径 71 厘米的半圆"></svg>
+ <div><h3>折叠时，侧面留 71 厘米</h3><p>这是俯视图。铰链在前后轮轴的正中，前半车绕它转半圈，前轮最远扫到 71 厘米。人站在另一侧操作，车不用抬离地面。</p></div></div>
+</section>
+
+<section class="fit" id="fit"><h2>折好以后放哪里</h2>
+ <div class="fits">
+ <figure style="flex:1500 1 0"><svg id="f1" viewBox="-100 -1960 1500 1960"></svg><figcaption><h3>书桌下面</h3><p>桌面宽 120 厘米、高 74 厘米，车放进去后上方还有 9 厘米。</p></figcaption></figure>
+ <figure style="flex:1600 1 0"><svg id="f2" viewBox="-100 -1960 1600 1960"></svg><figcaption><h3>地铁车门边</h3><p>车门净宽 130 厘米，车占去 74 厘米。能否携带以当地地铁规定为准。</p></figcaption></figure>
+ <figure style="flex:1400 1 0"><svg id="f3" viewBox="-60 -1960 1400 1960"></svg><figcaption><h3>行李箱旁边</h3><p>比 55 厘米高的 20 寸登机箱高出 7 厘米，厚 31 厘米。</p></figcaption></figure></div>
+</section>
+
+<section class="spec" id="spec"><h2>规格</h2>
+ <table><tbody>
+ <tr class="k"><th scope="row">折后尺寸</th><td>74 × 62 × 31<small>厘米</small></td></tr>
+ <tr class="k"><th scope="row">整车重量</th><td>10.8<small>公斤，含脚踏</small></td></tr>
+ <tr class="k"><th scope="row">适合身高</th><td>150–188<small>厘米</small></td></tr>
+ <tr><th scope="row">骑行尺寸</th><td>长 142 厘米，高 102 厘米，把宽 56 厘米</td></tr>
+ <tr><th scope="row">最大载重</th><td>110 公斤，含骑行者和行李</td></tr>
+ <tr><th scope="row">车架</th><td>6061 铝合金，主梁铰链为锻造件</td></tr>
+ <tr><th scope="row">前叉</th><td>铬钼钢</td></tr>
+ <tr><th scope="row">变速</th><td>内三速花鼓，停车时也能换挡</td></tr>
+ <tr><th scope="row">轮胎</th><td>16 × 1.35，防刺层，建议胎压 80 PSI</td></tr>
+ <tr><th scope="row">刹车</th><td>前后 V 刹</td></tr>
+ <tr><th scope="row">质保</th><td>车架和铰链 5 年，其余部件 1 年</td></tr>
+ </tbody></table>
+</section>
+
+<section class="order" id="order">
+ <svg id="ob" viewBox="-240 -1060 1480 1066" role="img" aria-label="所选颜色的对半折叠自行车"></svg>
+ <form id="form"><h2>选颜色，约试骑</h2><div class="price">¥4,680</div><p>含前后车灯、打气筒和收纳袋，全国包邮。</p>
+ <fieldset><legend>车架颜色</legend><div class="sw">
+ <label><input type="radio" name="c" value="番茄红" data-c="#d3281e" checked><i style="background:#d3281e"></i>番茄红</label>
+ <label><input type="radio" name="c" value="湖蓝" data-c="#1f6f96"><i style="background:#1f6f96"></i>湖蓝</label>
+ <label><input type="radio" name="c" value="奶白" data-c="#fff6ee"><i style="background:#fff6ee"></i>奶白</label></div></fieldset>
+ <button class="btn">预约试骑</button><p id="msg" role="status"></p></form>
+</section>
+</main>
+<footer><span>对半 16 寸折叠自行车</span><span>产品与数据均为虚构，页面仅作设计演示</span></footer>
+<script>
+// 侧视正投影，单位毫米；x 向前，y 向上，地面为 0。铰链在轴距正中 x=500。
+const $=s=>document.querySelector(s),R=Math.round,cl=v=>Math.max(0,Math.min(1,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)};
+const phases=t=>[ez(t/.6),ez((t-.55)/.25),ez((t-.78)/.22)];
+function bike(a,b,s,o={}){
+ const I=o.ink||'#35101d',F=o.frame||'var(--frame)',M=o.metal||'#fffafa',c=Math.cos(a*Math.PI),cb=Math.cos(b*Math.PI);
+ const fx=x=>500+(x-500)*c, id=x=>x, r1=v=>v.toFixed(1);
+ const L=(p,w,col,m=id,cap='round')=>`<path d="M${p.map(q=>r1(m(q[0]))+' '+r1(-q[1])).join('L')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+ // 管件：深色外缘加色芯
+ const T=(p,w,col,m=id,cap='butt')=>L(p,w+7,I,m,cap)+L(p,w-3,col,m,cap);
+ const wheel=(x,k)=>{const e=(r,w,col,f='none')=>`<ellipse cx="${r1(x)}" cy="-210" rx="${r1(r*Math.abs(k))}" ry="${r}" fill="${f}" stroke="${col}" stroke-width="${w}"/>`;
+  let h=e(192,36,I)+e(169,9,M),sp='';
+  for(let i=0;i<28;i++){const g=i/28*6.2832,g2=g+(i%2?1.15:-1.15);sp+=`M${r1(x+18*Math.cos(g2)*k)} ${r1(-210-18*Math.sin(g2))}L${r1(x+165*Math.cos(g)*k)} ${r1(-210-165*Math.sin(g))}`}
+  return h+`<path d="${sp}" stroke="${I}" stroke-width="2.2" fill="none"/>`+e(20,6,I,M)};
+ const arc=(cx,r,g0,g1)=>{let p=[];for(let g=g0;g<=g1;g+=6)p.push([cx+r*Math.cos(g*Math.PI/180),210+r*Math.sin(g*Math.PI/180)]);return p};
+ const by=y=>560+(y-560)*cb;
+ let h='';
+ // 前半车
+ h+=wheel(fx(1000),c);
+ h+=L(arc(1000,226,28,150),9,I,fx);
+ h+=T([[884,452],[930,350],[1000,210]],22,M,fx)+L([[1000,210]].concat([[1000,210.1]]),26,I,fx);
+ h+=L([[925,452],[938,392]],13,I,fx);
+ // 车把
+ h+=T([[860,by(560)],[790,by(985)]],30,M,fx);
+ h+=L([[842,by(672)],[848,by(632)]],40,I,fx);
+ h+=L([[790,by(1000)],[838,by(975)],[850,by(925)]],10,I,fx)+`<circle cx="${r1(fx(790))}" cy="${r1(-by(1000))}" r="19" fill="${I}"/><circle cx="${r1(fx(790))}" cy="${r1(-by(1000))}" r="7" fill="${M}"/>`;
+ h+=T([[500,424],[868,502]],54,F,fx)+T([[893,440],[857,556]],46,F,fx);
+ h+=L([[858,553],[862,541]],54,I,fx,'butt');
+ // 座管、车座
+ const dy=-335*s,dx=109*s;
+ h+=T([[197+dx,905+dy],[348+dx,440+dy]],29,M);
+ const Q=(x,y)=>r1(x+dx)+' '+r1(-(y+dy));
+ h+=`<path d="M${Q(70,955)}C${Q(130,950)} ${Q(180,938)} ${Q(330,944)}C${Q(350,944)} ${Q(350,926)} ${Q(328,924)}C${Q(250,922)} ${Q(215,915)} ${Q(165,895)}C${Q(120,880)} ${Q(62,896)} ${Q(58,930)}C${Q(56,948)} ${Q(60,955)} ${Q(70,955)}Z" fill="${I}"/>`;
+ h+=L([[140+dx,898+dy],[180+dx,880+dy],[262+dx,918+dy]],8,I);
+ // 后半车
+ h+=wheel(0,1)+L(arc(0,226,38,146),9,I);
+ h+=T([[0,210],[330,470]],20,F)+T([[0,210],[400,280]],24,F);
+ h+=T([[352,392],[500,424]],54,F)+T([[400,280],[326,508]],44,F);
+ h+=L([[327,505],[331,493]],56,I,id,'butt')+L([[331,499],[372,512]],11,I);
+ // 铰链与卡扣
+ h+=L([[487,382],[487,460]],22,I,id,'butt')+L([[500+13*c,385],[500+13*c,463]],22,I,id,'butt')+L([[500,384],[500,462]],5,M,id,'butt')+L([[470,421],[520,432]],14,M);
+ // 传动
+ h+=L([[-6,244],[388,364]],6,I)+L([[6,176],[412,196]],6,I)+`<circle cx="0" cy="-210" r="34" fill="${I}"/><circle cx="0" cy="-210" r="11" fill="${M}"/>`;
+ h+=`<circle cx="400" cy="-280" r="82" fill="${M}" stroke="${I}" stroke-width="11"/><circle cx="400" cy="-280" r="56" fill="none" stroke="${I}" stroke-width="4"/>`;
+ const g=(-12-78*ez(a*2))*Math.PI/180,px=400+165*Math.cos(g),py=280+165*Math.sin(g),qx=800-px,qy=560-py;
+ h=h.replace('<circle cx="400"',L([[400,280],[qx,qy]],18,I)+L([[qx-40,qy],[qx+40,qy]],20,I)+'<circle cx="400"');
+ h+=L([[400,280],[px,py]],24,I)+L([[400,280],[px,py]],9,M)+L([[px-42,py],[px+42,py]],24,I)+`<circle cx="400" cy="-280" r="15" fill="${M}" stroke="${I}" stroke-width="6"/>`;
+ return {h,right:Math.max(530,fx(1000)+192*Math.abs(c)+18,px+52),top:Math.max(955+dy,by(1000)+(1-b)*19-3*(1-b),575)};
+}
+const txt=(x,y,s,z,col,a='start',w=700)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="${w}" fill="${col}" text-anchor="${a}" style="font-family:var(--num),'PingFang SC','Microsoft YaHei'">${s}</text>`;
+let t=0,raf;
+function hero(){
+ const S=$('#hero'),W=S.clientWidth,H=S.clientHeight,mob=innerWidth<=820;
+ const strip=mob?46:Math.max(120,W*.1);
+ const k=mob?(W-strip-14)/1420:Math.min((W*.9-W*.36)/1420,(H-90)/1020),x0=W-strip-1210*k;
+ const b=bike(...phases(t)),e=x0+b.right*k,hy=H-b.top*k,cm=R((b.right+210)/10),hc=R(b.top/10),free=142-cm,f=cl((free-38)/30),z=Math.min((W-x0-530*k)*.4,230);
+ const I='#35101d',l=(x1,y1,x2,y2,d='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${I}" stroke-width="1.5" fill="none" ${d}/>`,vx=e+(mob?12:30);
+ let s=`<rect x="${e}" y="0" width="${W}" height="${H}" fill="var(--sky)"/>`;
+ // 折后占地
+ const gx=x0-210*k,gw=740*k,gh=620*k;
+ s+=`<rect x="${gx}" y="${H-gh}" width="${gw}" height="${gh}" fill="#fffafa" opacity="${.42}"/>`;
+ if(!mob)s+=`<g opacity="${1-cl(t*4)}">${txt(gx,H-gh-12,'折后 74 × 62 厘米',16,I)}</g>`;
+ s+=`<g transform="translate(${x0} ${H-2}) scale(${k})">${b.h}</g>`;
+ s+=l(vx,hy,vx,H)+l(vx-7,hy,vx+7,hy)+(mob?txt(vx+5,hy-7,hc,14,I,'middle'):txt(vx+14,(hy+H)/2+8,hc,26,I)+txt(vx+14,(hy+H)/2+28,'厘米',14,I,'start',400));
+ if(f>0)s+=`<g opacity="${f}">${txt(W-(mob?14:40),H*.36-z*.95,'腾出的长度',mob?14:20,I,'end')}${txt(W-(mob?14:40),H*.36,free,z*1.1,I,'end')}${txt(W-(mob?14:40),H*.36+(mob?20:32),'厘米',mob?14:20,I,'end')}</g>`;
+ S.innerHTML=s;
+ $('#out').innerHTML=`长<b>${cm}</b>高<b>${hc}</b>厘米`;$('#rng').value=t*1000;$('#play').textContent=t>.5?'展开':'折起来';
+}
+function go(to){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=to;return hero()}
+ const from=t,st=performance.now(),d=2600*Math.abs(to-from)||1;const f=n=>{const p=cl((n-st)/d);t=from+(to-from)*p;hero();if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+$('#play').onclick=()=>go(t>.5?0:1);
+$('#rng').oninput=e=>{cancelAnimationFrame(raf);t=e.target.value/1000;hero()};
+addEventListener('resize',hero);hero();
+document.querySelectorAll('.steps svg').forEach((s,i)=>{s.setAttribute('viewBox',i?'-230 -1040 860 1042':'-230 -1040 1500 1042');s.setAttribute('aria-hidden','true');s.innerHTML=bike(...s.dataset.s.split(',').map(Number)).h});
+// 俯视图
+(()=>{const I='#35101d',half=(g,on)=>`<g transform="rotate(${g} 500 0)" opacity="${on?1:.28}"><path d="M500 0H880" stroke="${I}" stroke-width="54"/><path d="M500 0H877" stroke="var(--frame)" stroke-width="44"/><rect x="790" y="-20" width="420" height="40" rx="20" fill="${I}"/><path d="M790 -270V270" stroke="${I}" stroke-width="20"/><path d="M790 -270V-170M790 170V270" stroke="${I}" stroke-width="34" stroke-linecap="round"/></g>`;
+ const gx=500+710*Math.cos(1.18),gy=710*Math.sin(1.18);
+ let s=`<path d="M-210 0A710 710 0 0 0 1210 0Z" fill="var(--sky)"/><path d="M1210 0A710 710 0 0 1 -210 0" fill="none" stroke="${I}" stroke-width="4" stroke-dasharray="16 12"/>`;
+ for(const g of [45,90,135])s+=half(g,0);
+ s+=half(0,1)+`<path d="M0 0H500" stroke="${I}" stroke-width="54"/><path d="M3 0H500" stroke="var(--frame)" stroke-width="44"/><rect x="-210" y="-20" width="420" height="40" rx="20" fill="${I}"/><path d="M58 0C60 -88 130 -80 190 -32L330 -15Q346 0 330 15L190 32C130 80 60 88 58 0Z" fill="${I}"/><circle cx="500" cy="0" r="30" fill="#fffafa" stroke="${I}" stroke-width="10"/>`;
+ s+=`<path d="M500 30L${gx} ${gy}" stroke="${I}" stroke-width="4"/><circle cx="${gx}" cy="${gy}" r="10" fill="${I}"/>`+txt(gx+24,gy+56,'71 厘米',56,I);
+ $('#plan').setAttribute('viewBox','-250 -310 1500 1040');$('#plan').innerHTML=s})();
+// 收纳对比，同一比例
+(()=>{const P='#f3b4c5',o={ink:'#f3b4c5',metal:'#35101d'},b=x=>`<g transform="translate(${x} -2)">${bike(1,1,1,o).h}</g>`,st=`fill="none" stroke="#cbe4ee" stroke-width="7"`;
+ $('#f1').innerHTML=`<rect x="0" y="-740" width="1200" height="30" fill="#cbe4ee"/><path d="M40 -710V0M1160 -710V0M460 -748H820M480 -752L440 -960H790L830 -752" ${st}/>`+b(440)+txt(600,-1010,'桌高 74 厘米',52,'#cbe4ee','middle');
+ $('#f2').innerHTML=`<path d="M0 0V-1810Q0 -1850 40 -1850H1260Q1300 -1850 1300 -1810V0" ${st}/><path d="M-60 0V-1910H1360V0" ${st}/>`+b(250)+`<path d="M12 -1100H1288M12 -1125V-1075M1288 -1125V-1075" ${st}/>`+txt(650,-1140,'净宽 130 厘米',52,'#cbe4ee','middle');
+ $('#f3').innerHTML=`<rect x="850" y="-510" width="360" height="470" rx="34" fill="#cbe4ee"/><path d="M920 -470V-80M990 -470V-80M1070 -470V-80M1140 -470V-80" stroke="#35101d" stroke-width="7"/><path d="M960 -510V-546H1100V-510" ${st}/><circle cx="900" cy="-22" r="22" fill="#cbe4ee"/><circle cx="1160" cy="-22" r="22" fill="#cbe4ee"/>`+b(220)+txt(1030,-600,'箱高 55 厘米',52,'#cbe4ee','middle')})();
+$('#ob').innerHTML=bike(0,0,0).h;
+document.querySelectorAll('[name=c]').forEach(r=>r.onchange=()=>{document.documentElement.style.setProperty('--frame',r.dataset.c);$('#msg').textContent=''});
+$('#form').onsubmit=e=>{e.preventDefault();$('#msg').textContent=`已选${new FormData(e.target).get('c')}。这是演示页面，不会提交预约。`};
+</script></body></html>

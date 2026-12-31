@@ -4,6 +4,8 @@
 
 A visual design skill for coding agents: layout, typography, color, tables and charts for web pages, posters and slides. Written in Chinese, including mixed Chinese and Latin typesetting.
 
+Context, not control: it gives the model reference material and leaves the decisions to it, so results depend largely on how capable the model is.
+
 [Examples](examples/README.md) · [Contents](skills/design-principles/SKILL.md)
 
 ## Install
