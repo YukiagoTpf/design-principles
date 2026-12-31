@@ -1,0 +1,12 @@
+{
+  "name": "design-principles",
+  "owner": { "name": "YukiagoTpf" },
+  "metadata": { "description": "视觉设计原理 skill" },
+  "plugins": [
+    {
+      "name": "design-principles",
+      "source": "./",
+      "description": "视觉设计 skill：版式、字体、配色、表格与图表，用于网页、海报和 PPT。"
+    }
+  ]
+}

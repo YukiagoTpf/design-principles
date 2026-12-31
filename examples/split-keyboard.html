@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对开 58 · 分体机械键盘</title>
+<style>
+:root{--pink:#ff6aa9;--ink:#27083a;--blue:#2431d8;--lime:#d4f53c;--paper:#f4efff;
+--cn:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+--geo:Futura,"Avenir Next","Century Gothic","Jost",sans-serif;
+--din:"DIN Condensed","DIN Alternate","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+--mono:Menlo,"DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 var(--cn);color:var(--ink);background:var(--pink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1}
+h2{font-size:clamp(56px,8.4vw,128px);letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* 键帽配色：每层一张海报 */
+.l-base{--bg:var(--pink);--fg:var(--ink);--cap:var(--ink);--leg:var(--pink);--mod:var(--blue);--modleg:#fff;--hot:var(--lime);--hotleg:var(--ink);--cf:var(--pink);--cf2:var(--lime)}
+.l-sym{--cf:var(--lime);--cf2:var(--pink);--bg:var(--blue);--fg:#fff;--cap:var(--lime);--leg:var(--ink);--mod:#fff;--modleg:var(--ink);--hot:var(--pink);--hotleg:var(--ink)}
+.l-nav{--cf:var(--lime);--cf2:var(--pink);--bg:var(--lime);--fg:var(--ink);--cap:var(--blue);--leg:#fff;--mod:#fff;--modleg:var(--ink);--hot:var(--pink);--hotleg:var(--ink)}
+
+.k .face{fill:var(--cap);transition:fill .2s}
+.k text{fill:var(--leg);font-family:var(--geo);font-weight:500;text-anchor:middle;dominant-baseline:central}
+.k text.w{font-family:var(--din);font-weight:700;letter-spacing:.02em}
+.k text.z{font-family:var(--cn);font-weight:600}
+.k.mod .face{fill:var(--mod)} .k.mod text{fill:var(--modleg)}
+.k.anchor .face,.k.on .face{fill:var(--hot)} .k.anchor text,.k.on text{fill:var(--hotleg)}
+.l-sym .bump,.l-nav .bump{display:none}
+.k.nil .face{fill:none;stroke:var(--cap);stroke-width:2.5}
+.k .cap{transition:transform .09s}
+.k.down .cap{transform:scale(.86)}
+.k.down .face{fill:var(--hot);stroke:none} .k.down text{fill:var(--hotleg)}
+.k .leg{transition:transform .16s ease-in}
+.k.flip .leg{transform:scaleY(0)}
+
+/* 首屏 */
+.hero{position:relative;height:100svh;min-height:680px;max-height:1100px;overflow:hidden;background:var(--bg);color:var(--fg);transition:background .25s,color .25s}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hsvg{z-index:1;touch-action:pan-y}
+#cut polygon{fill:var(--ink)}
+.half{cursor:grab}.half.drag{cursor:grabbing}
+.top{position:absolute;z-index:2;color:var(--cf);left:50%;transform:translateX(-50%);top:18px;display:flex;gap:26px;white-space:nowrap;font-size:14px;font-weight:600}
+.top a{text-decoration:none;border-bottom:2px solid transparent}.top a:hover{border-color:currentColor}
+.title{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap;top:62px;color:var(--cf);scale:var(--k,1);transform-origin:50% 0}
+.title h1{font-size:clamp(96px,min(13vw,21vh),200px);letter-spacing:-.04em;line-height:1.05}
+.title p{font-size:17px;font-weight:600;margin-top:2px}
+.dim{stroke:var(--cf2);stroke-width:2;fill:none}
+.dimt{fill:var(--cf2);font:700 34px var(--din);text-anchor:middle}
+.read{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;width:300px;text-align:center;pointer-events:none;z-index:2;color:#fff}
+.read .deg{width:max-content;position:relative;left:50%;translate:-50% 0;scale:var(--kd,1);transform-origin:50% 100%;color:var(--cf2);font:500 clamp(100px,min(13.6vw,23vh),220px)/1 var(--geo);letter-spacing:-.05em;font-variant-numeric:tabular-nums;padding-left:.25em}
+.read label{display:grid;grid-template-columns:34px 1fr 64px;gap:10px;align-items:center;font-size:13px;font-weight:600;pointer-events:auto;text-align:left}
+.read output{font:700 18px var(--din);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:28px;cursor:ew-resize}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-12px;background:currentColor;border:0}
+input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-moz-range-thumb{width:14px;height:26px;background:currentColor;border:0;border-radius:0}
+
+/* 层 */
+.layers{background:var(--bg);color:var(--fg);padding:72px 0 56px;overflow:hidden;transition:background .25s,color .25s}
+.tabs{display:flex;justify-content:space-between;align-items:flex-end;padding:0 3vw;gap:12px}
+.tabs button{background:none;border:0;font:600 clamp(32px,9.6vw,156px)/1.05 var(--cn);letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.tabs button[aria-pressed=true]{color:var(--fg);-webkit-text-stroke:0}
+.layers svg{display:block;width:100%;height:auto;margin-top:36px}
+.note{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 3vw 0;font-weight:600}
+
+/* 手指 */
+.fingers{background:var(--paper);padding:110px 4vw 90px}
+.fhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6vw;align-items:start}
+.fhead textarea{width:100%;height:250px;resize:vertical;background:transparent;border:0;border-top:4px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 0;font:15px/1.65 var(--mono);white-space:pre}
+.presets{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.presets button{background:none;border:0;border-bottom:2px solid var(--ink);font-weight:600;font-size:14px;padding:4px 0}
+.presets span{margin-left:auto;font:700 18px var(--din)}
+#fsvg{display:block;width:100%;height:auto;margin-top:48px}
+#fsvg .pc{font:500 46px var(--geo);text-anchor:middle;fill:var(--ink)}
+#fsvg .fn{font:600 19px var(--cn);text-anchor:middle;fill:var(--ink)}
+#fsvg .bar{transition:y .35s,height .35s}
+.thumbline{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px;border-top:1.5px solid var(--ink);padding-top:16px;font-weight:600}
+.thumbline b{font:500 28px var(--geo);margin-left:10px}
+
+/* 轴 */
+.sw{background:var(--ink);color:#fff;padding:100px 4vw 70px}
+.swtop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sw h2{color:var(--pink)}
+.swnames{display:flex;gap:clamp(18px,4vw,64px);flex-wrap:wrap}
+.swnames div{border-top:6px solid var(--c);padding-top:10px;min-width:130px}
+.swnames strong{display:block;font-size:30px;font-weight:600;color:var(--c);line-height:1.2}
+.swnames span{font-size:13px;display:block}
+.swnames b{font:500 54px/1.15 var(--geo);font-variant-numeric:tabular-nums}
+.swnames small{font:700 18px var(--din);margin-left:4px}
+#curve{display:block;width:100%;height:auto;margin-top:30px;touch-action:pan-y;cursor:crosshair}
+#curve text{fill:#fff;font:700 18px var(--din)}
+.travel{white-space:nowrap;display:flex;gap:16px;align-items:center;font-weight:600;font-size:14px}
+.travel output{font:700 24px var(--din);width:90px;text-align:right;flex:none}
+.sw .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+
+/* 规格 */
+.spec{background:var(--blue);color:#fff;padding:100px 4vw;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5vw;align-items:start}
+.spec svg{display:block;width:100%;height:auto;overflow:visible;margin-top:172px}
+.spec table{width:100%;border-collapse:collapse;margin-top:44px}
+.spec th,.spec td{text-align:left;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.5);vertical-align:top}
+.spec th{width:7.5em;font-weight:600}
+.spec caption{display:none}
+
+/* 套件与价格 */
+.buy{background:var(--lime);padding:100px 4vw 40px}
+.kit{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin:48px 0 110px;border-top:4px solid var(--ink)}
+.kit li{list-style:none;padding:12px 16px 16px 0;line-height:1.5;border-bottom:1.5px solid var(--ink)}
+.kit b{display:block;font:500 clamp(54px,7vw,104px)/1.05 var(--geo);letter-spacing:-.04em}
+.kit span{font-weight:600}
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 40px;align-items:center;border-top:1.5px solid var(--ink);padding:18px 0}
+.price h3{font-size:clamp(28px,3.4vw,48px)}
+.price p{font-size:15px;margin-top:8px}
+.price .y{font:500 clamp(60px,9vw,140px)/1 var(--geo);letter-spacing:-.05em;text-align:right}
+.price .y i{font-style:normal;font-size:.4em;vertical-align:top;margin-right:4px}
+.price button{background:var(--ink);color:var(--lime);border:0;width:128px;height:56px;font-weight:600}
+.price button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cart{border-top:4px solid var(--ink);padding-top:14px;font-weight:600;min-height:52px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:70px;font-size:13px}
+
+@media (max-width:1100px){.kit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+ .hero{height:auto;min-height:0;max-height:none}
+ .hero svg{height:930px}
+ #hsvg{position:relative}
+ #cut{bottom:auto}
+ .top{color:var(--fg)}
+ .top{left:0;right:0;transform:none;justify-content:center;gap:20px;top:12px}
+ .title{left:16px;transform:none;top:424px;text-align:left}
+ .title h1{font-size:84px}
+ .title p{font-size:13px}
+ .read{position:relative;left:auto;transform:none;bottom:auto;margin:0 auto;padding:6px 0 26px;width:min(320px,88%);color:var(--fg)}
+ .read .deg{font-size:96px;color:var(--fg)}
+ .tabs{padding:0 16px}
+ .note{padding:24px 16px 0}
+ .spec svg{margin-top:0}
+ .fingers,.sw,.spec,.buy{padding-left:16px;padding-right:16px;padding-top:72px}
+ .fhead{grid-template-columns:minmax(0,1fr);gap:26px}
+ .spec{grid-template-columns:minmax(0,1fr);gap:48px;padding-bottom:72px}
+ .swnames{gap:14px;width:100%;flex-wrap:nowrap}
+ .swnames div{min-width:0;flex:1}
+ .swnames b{font-size:32px}.swnames strong{font-size:22px}.swnames span{font-size:11px}
+ .price{grid-template-columns:minmax(0,1fr) auto}
+ .price>div:first-child{grid-column:1/-1}
+ .price .y{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero l-base" id="hero">
+ <nav class="top" aria-label="目录"><a href="#layers">层</a><a href="#fingers">指法</a><a href="#switches">轴体</a><a href="#spec">规格</a><a href="#buy">价格</a></nav>
+ <svg id="cut" aria-hidden="true"><polygon></polygon></svg>
+ <svg id="hsvg" role="img" aria-label="对开 58 的左右两半键位图，从正上方看"></svg>
+ <div class="title"><h1>对开</h1><p>58 键分体机械键盘</p></div>
+ <div class="read">
+  <div class="deg" id="deg" aria-hidden="true">30°</div>
+  <label>夹角<input type="range" id="ang" min="0" max="50" step="1" value="30"><output id="angO">30°</output></label>
+  <label>间距<input type="range" id="gap" min="100" max="260" step="1" value="136"><output id="gapO">136 mm</output></label>
+ </div>
+</header>
+
+<section class="layers l-base" id="layers" aria-label="层">
+ <div class="tabs" role="group" aria-label="切换层">
+  <button data-l="base" aria-pressed="true">基础层</button>
+  <button data-l="sym" aria-pressed="false">符号层</button>
+  <button data-l="nav" aria-pressed="false">导航层</button>
+ </div>
+ <svg id="lsvg" role="img" aria-label="当前层的完整键位图"></svg>
+ <div class="note"><span id="lnote"></span><span>键位可改，写入键盘本体，换电脑不用重装。</span></div>
+</section>
+
+<section class="fingers" id="fingers">
+ <div class="fhead">
+  <h2>指法分工</h2>
+  <div>
+   <textarea id="txt" aria-label="要统计的代码或文字" spellcheck="false"></textarea>
+   <div class="presets"><button data-p="ts">TypeScript</button><button data-p="sh">Shell</button><button data-p="en">英文</button><button data-p="py">拼音</button><span id="total"></span></div>
+  </div>
+ </div>
+ <svg id="fsvg" role="img"></svg>
+ <div class="thumbline" id="thumbs"></div>
+</section>
+
+<section class="sw" id="switches">
+ <div class="swtop"><h2>轴体</h2><div class="swnames" id="swn"></div></div>
+ <svg id="curve" role="img" aria-label="三款轴体的压力行程曲线"></svg>
+ <div class="travel"><label for="tr">行程</label><input type="range" id="tr" min="0" max="4" step="0.05" value="2"><output id="trO">2.00 mm</output></div>
+ <div class="foot"><span>实线为按下，虚线为回弹，圆点是触发点。大数字为当前行程处的按下力。</span><span>三款均为 5 脚，热插拔。</span></div>
+</section>
+
+<section class="spec" id="spec">
+ <div>
+  <h2>规格</h2>
+  <table><caption>规格表</caption><tbody id="stb"></tbody></table>
+ </div>
+ <svg id="dsvg" role="img" aria-label="左半键盘尺寸图"></svg>
+</section>
+
+<section class="buy" id="buy">
+ <h2>套件内容</h2>
+ <ul class="kit">
+  <li><b>2</b><span>电路板，热插拔座已焊好</span></li>
+  <li><b>2</b><span>铝定位板</span></li>
+  <li><b>2</b><span>底壳</span></li>
+  <li><b>58</b><span>轴体</span></li>
+  <li><b>64</b><span>键帽，含 6 颗备用</span></li>
+  <li><b>20</b><span>M2 螺丝</span></li>
+  <li><b>8</b><span>硅胶脚垫</span></li>
+  <li><b>2</b><span>线：连接线、USB-C</span></li>
+  <li><b>1</b><span>拔轴拔帽器</span></li>
+ </ul>
+ <h2 style="margin-bottom:44px">价格</h2>
+ <div class="price"><div><h3>散件</h3><p>不含轴体和键帽，需自己装配。</p></div><div class="y"><i>¥</i>699</div><button data-n="散件" data-y="699" aria-pressed="false">加入订单</button></div>
+ <div class="price"><div><h3>套件</h3><p>上列全部，免焊接，装配约 40 分钟。</p></div><div class="y"><i>¥</i>1,099</div><button data-n="套件" data-y="1099" aria-pressed="false">加入订单</button></div>
+ <div class="price"><div><h3>成品</h3><p>装好并逐键测试，含两个 6° 支撑脚。</p></div><div class="y"><i>¥</i>1,399</div><button data-n="成品" data-y="1399" aria-pressed="false">加入订单</button></div>
+ <div class="cart" id="cart" aria-live="polite">订单是空的。</div>
+ <footer><span>对开 58</span><span>order@duikai.example</span><span>整机保修 1 年，轴体和键帽除外。</span></footer>
+</section>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const U=19.05, CAP=18/U; // 键距 1u = 19.05 mm，键帽 18 mm
+const STAG=[.375,.375,.125,0,.125,.25];
+const THUMB=[[2.5,4.63,0,1,1],[3.56,4.69,6,1,1],[4.63,4.89,14,1,1],[5.71,5.23,22,1,1],[6.84,5.66,30,1,1.5]];
+
+/* 键位。左半从外到内，右半从内到外书写 */
+const sp=s=>s.split(' ').map(x=>x==='·'?'':x);
+const L={
+ base:{l:['` 1 2 3 4 5','Tab Q W E R T','Ctrl A S D F G','Shift Z X C V B'],r:['6 7 8 9 0 -','Y U I O P \\','H J K L ; \'','N M , . / Shift'],lt:'Esc Alt ⌘ 符号 空格',rt:'⏎ 导航 ⌫ = Del'},
+ sym:{l:['F1 F2 F3 F4 F5 F6','~ ! @ # $ %','` ^ & * | \\','-> => != == <= >='],r:['F7 F8 F9 F10 F11 F12','{ } && || ; ?','( ) [ ] : "','< > = + - _'],lt:'· · · 符号 空格',rt:'⏎ · ⌫ · ·'},
+ nav:{l:['Esc · · · · ·','Tab 撤销 剪切 复制 粘贴 重做','Ctrl ⌃ ⌥ ⌘ ⇧ 查找','Shift 静音 音量− 音量+ ⏯ ·'],r:['· 7 8 9 · ·','Home PgDn PgUp End 4 5','← ↓ ↑ → 1 2','⇤ 词← 词→ ⇥ 3 0'],lt:'· · · · 空格',rt:'⏎ 导航 ⌫ · Del'}
+};
+for(const k in L){const d=L[k];d.l=d.l.map(sp);d.r=d.r.map(sp);d.lt=sp(d.lt);d.rt=sp(d.rt)}
+const CODES={l:['Backquote Digit1 Digit2 Digit3 Digit4 Digit5','Tab KeyQ KeyW KeyE KeyR KeyT','ControlLeft KeyA KeyS KeyD KeyF KeyG','ShiftLeft KeyZ KeyX KeyC KeyV KeyB'],
+ r:['Digit6 Digit7 Digit8 Digit9 Digit0 Minus','KeyY KeyU KeyI KeyO KeyP Backslash','KeyH KeyJ KeyK KeyL Semicolon Quote','KeyN KeyM Comma Period Slash ShiftRight'],
+ lt:'Escape AltLeft MetaLeft MetaRight Space',rt:'Enter AltRight Backspace Equal Delete'};
+
+/* 坐标以 G / H 键中心为原点，单位 u */
+const AX=5.5, AY=STAG[5]+2.5;
+const KEYS=[];
+for(const side of ['l','r']){
+ const m=side==='l'?1:-1;
+ for(let r=0;r<4;r++)for(let c=0;c<6;c++){ // c：0 为最外列
+  const i=side==='l'?c:5-c;
+  KEYS.push({side,r,i,c,x:m*(c+.5-AX),y:STAG[c]+r+.5-AY,a:0,w:1,h:1,code:CODES[side][r].split(' ')[i]});
+ }
+ THUMB.forEach(([x,y,a,w,h],t)=>{
+  const i=side==='l'?t:4-t;
+  KEYS.push({side,r:4,i,c:6,t,x:m*(x-AX),y:y-AY,a:m*a,w,h,code:CODES[side+'t'].split(' ')[i]});
+ });
+}
+const legend=(k,l)=>k.r===4?L[l][k.side+'t'][k.i]:L[l][k.side][k.r][k.i];
+const isAnchor=k=>k.r===2&&k.c===5;
+const isMod=k=>k.r===4||k.c===0;
+
+function el(tag,at,parent){const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);parent&&parent.appendChild(e);return e}
+function setLeg(node,str){
+ const t=node.querySelector('text'),n=[...str].length,k=node._k;
+ const zh=/[\u4e00-\u9fff]/.test(str), single=n===1;
+ let fs=single?58:n===2?44:n===3?34:n===4?31:27;
+ if(zh)fs=n===1?44:n===2?32:25;
+ if(/^[←↓↑→]$/.test(str))fs=66;
+ t.textContent=str; t.setAttribute('font-size',fs); t.setAttribute('class',zh?'z':single?'':'w');
+ t.setAttribute('y',!zh&&!single?3:0);
+}
+function makeKey(k,parent,layer,px,py){
+ const g=el('g',{class:'k',transform:`translate(${px} ${py}) rotate(${k.a})`},parent);g._k=k;g.dataset.code=k.code;
+ const cap=el('g',{class:'cap'},g), W=(k.w-1+CAP)*100, H=(k.h-1+CAP)*100;
+ el('rect',{class:'face',x:-W/2,y:-H/2,width:W,height:H,rx:9},cap);
+ const leg=el('g',{class:'leg'},cap); el('text',{},leg);
+ if(k.r===2&&k.c===4) el('rect',{class:'bump',x:-13,y:31,width:26,height:5,style:'fill:var(--leg)'},leg);
+ dress(g,layer);
+ return g;
+}
+function dress(g,layer){
+ const k=g._k,s=legend(k,layer);
+ setLeg(g,s);
+ g.classList.toggle('nil',!s);
+ g.classList.toggle('mod',!!s&&isMod(k));
+ g.classList.toggle('anchor',!!s&&layer==='base'&&isAnchor(k));
+ g.classList.toggle('on',(layer==='sym'&&s==='符号')||(layer==='nav'&&s==='导航'));
+}
+
+/* ---------- 层 ---------- */
+let layer='base';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const NOTES={base:'基础层：字母和数字与常规键盘同序，拇指管空格、回车、退格。',sym:'符号层：按住左手拇指的“符号”。括号在右手中排，箭头函数在左手下排。',nav:'导航层：按住右手拇指的“导航”。方向键在 H J K L。'};
+function setLayer(l){
+ if(l===layer)return; layer=l;
+ for(const s of ['#hero','#layers']){const e=$(s);e.classList.remove('l-base','l-sym','l-nav');e.classList.add('l-'+l)}
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('#lnote').textContent=NOTES[l];
+ document.querySelectorAll('#hsvg .k,#lsvg .k').forEach(g=>{
+  if(reduce.matches){dress(g,l);return}
+  const d=(g._k.x+8)*16;
+  setTimeout(()=>{g.classList.add('flip');setTimeout(()=>{dress(g,layer);g.classList.remove('flip')},160)},d);
+ });
+}
+$('#lnote').textContent=NOTES.base;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setLayer(b.dataset.l));
+
+/* ---------- 首屏 ---------- */
+const hsvg=$('#hsvg'), mobile=matchMedia('(max-width:760px)');
+const halves={}, dimG=el('g',{},hsvg);
+for(const side of ['l','r']){
+ halves[side]=el('g',{class:'half'},hsvg);
+ KEYS.filter(k=>k.side===side).forEach(k=>makeKey(k,halves[side],'base',k.x*100,k.y*100));
+}
+let ang=30, gap=136;
+function layout(){
+ const W=hsvg.clientWidth,H=hsvg.clientHeight; if(!W)return;
+ hsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ dimG.textContent='';
+ const t=ang/2;
+ let s,pl,pr;
+ if(mobile.matches){
+  s=W/8;
+  const dx=(gap-136)/U*s*.35;
+  pl=[W*.70-dx,246]; pr=[W*.33+dx,690];
+ }else{
+  s=Math.min(W/13.9,H/8.4);
+  const d=gap/U*s, gy=Math.max(H*.445,3.35*s+30);
+  pl=[W/2-d/2,gy]; pr=[W/2+d/2,gy];
+  // 间距尺寸线：G 键中心到 H 键中心
+  const y=pl[1];
+  el('path',{class:'dim',d:`M${pl[0]+s*.56} ${y}H${pr[0]-s*.56}M${pl[0]+s*.56} ${y-12}v24M${pr[0]-s*.56} ${y-12}v24`},dimG);
+  el('text',{class:'dimt',x:W/2,y:y+42},dimG).textContent=`G – H　${gap} mm`;
+ }
+ halves.l.setAttribute('transform',`translate(${pl}) rotate(${t}) scale(${s/100})`);
+ halves.r.setAttribute('transform',`translate(${pr}) rotate(${-t}) scale(${s/100})`);
+ // 切口：沿两半内侧列的边线
+ const a=t*Math.PI/180, c=Math.cos(a), sn=Math.sin(a), off=.78*s;
+ const edge=(p,m,y)=>{const ly=(y-p[1]-m*sn*off)/c;return [p[0]+m*c*off-m*sn*ly,y]};
+ let poly;
+ if(mobile.matches){poly=[[0,420],[W,360],[W,500],[0,564]]}
+ else{const l0=edge(pl,1,0),r0=edge(pr,-1,0),l1=edge(pl,1,H),r1=edge(pr,-1,H);poly=[l0,r0,r1,l1]}
+ const wAt=y=>edge(pr,-1,y)[0]-edge(pl,1,y)[0], fit=(y,w)=>mobile.matches?1:Math.max(.5,Math.min(1,wAt(y)/w));
+ const hero=$('#hero'); hero.style.setProperty('--k',fit(150,$('.title h1').offsetWidth+24)); // 读数不压拇指键
+ const free=2*(W/2-(pl[0]+s*(1.34*c-2.92*sn+.7)));
+ hero.style.setProperty('--kd',mobile.matches?1:Math.max(.45,Math.min(1,free/($('.deg').offsetWidth+16))));
+ $('#cut polygon').setAttribute('points',poly.join(' '));
+ $('#cut').setAttribute('viewBox',`0 0 ${W} ${H}`);
+}
+function setGeo(a,g){
+ ang=Math.round(Math.max(0,Math.min(50,a)));gap=Math.round(Math.max(100+ang,Math.min(260,g)));
+ $('#ang').value=ang;$('#gap').value=gap;
+ $('#deg').textContent=$('#angO').textContent=ang+'°';$('#gapO').textContent=gap+' mm';
+ layout();
+}
+$('#ang').oninput=e=>setGeo(+e.target.value,gap);
+$('#gap').oninput=e=>setGeo(ang,+e.target.value);
+new ResizeObserver(layout).observe(hsvg);
+
+let drag=null;
+for(const side of ['l','r'])halves[side].addEventListener('pointerdown',e=>{
+ drag={x:e.clientX,y:e.clientY,a:ang,g:gap,m:side==='l'?-1:1,key:e.target.closest('.k'),moved:false,el:halves[side]};
+ drag.key?.classList.add('down');hsvg.setPointerCapture(e.pointerId);
+});
+hsvg.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+ drag.moved=true;drag.key?.classList.remove('down');drag.el.classList.add('drag');
+ const pxmm=U/Math.min(hsvg.clientWidth/13.9,hsvg.clientHeight/8.4);
+ setGeo(drag.a+dy/6, drag.g+dx*drag.m*2*pxmm);
+});
+const end=e=>{
+ if(!drag)return;
+ drag.el.classList.remove('drag');drag.key?.classList.remove('down');
+ if(!drag.moved&&drag.key&&e.type==='pointerup'){
+  const s=legend(drag.key._k,layer);
+  if(s==='符号')setLayer(layer==='sym'?'base':'sym');
+  if(s==='导航')setLayer(layer==='nav'?'base':'nav');
+ }
+ drag=null;
+};
+hsvg.addEventListener('pointerup',end);hsvg.addEventListener('pointercancel',end);
+
+/* ---------- 层键盘 ---------- */
+const lsvg=$('#lsvg');
+function layoutL(){
+ lsvg.textContent='';
+ const m=mobile.matches;
+ // 两半平放
+ const boxes=m?{l:[710,292,0],r:[710,292,690]}:{l:[660,292,0],r:[900,292,0]};
+ lsvg.setAttribute('viewBox',m?'0 0 790 1400':'0 0 1560 690');
+ for(const k of KEYS){
+  let px,py=(k.y+AY)*100+8;
+  if(m){px=k.side==='l'?(k.x+AX)*100+6:(k.x-AX)*100+784; if(k.side==='r')py+=700}
+  else px=k.side==='l'?(k.x+AX)*100+14:(k.x-AX)*100+1546;
+  makeKey(k,lsvg,layer,px,py);
+ }
+}
+layoutL(); mobile.addEventListener('change',()=>{layoutL();layout();stats()});
+
+/* ---------- 实体键盘 ---------- */
+const ALIAS={CapsLock:'ControlLeft',ControlRight:'AltRight',NumpadEnter:'Enter'};
+const held=new Map();
+function findKeys(e){
+ const code=ALIAS[e.code]||e.code;
+ let list=KEYS.filter(k=>k.code===code);
+ const ch=e.key;
+ // 符号层里的字符：点亮符号键和对应位置
+ const sym=KEYS.find(k=>legend(k,'sym')===ch);
+ if(sym&&(layer==='sym'||!list.length)) list=[sym,...KEYS.filter(k=>legend(k,'base')==='符号')];
+ if(layer==='nav'&&/^Arrow/.test(code)){const a={ArrowLeft:'←',ArrowDown:'↓',ArrowUp:'↑',ArrowRight:'→'}[code];list=KEYS.filter(k=>legend(k,'nav')===a)}
+ return list.map(k=>k.code);
+}
+addEventListener('keydown',e=>{
+ if(e.target.closest?.('textarea,input'))return;
+ const codes=findKeys(e); if(!codes.length)return;
+ if(e.code==='Space'&&e.target===document.body&&scrollY<innerHeight*.5)e.preventDefault();
+ held.set(e.code,codes);
+ codes.forEach(c=>document.querySelectorAll(`.k[data-code="${c}"]`).forEach(g=>g.classList.add('down')));
+});
+function release(code){(held.get(code)||[]).forEach(c=>document.querySelectorAll(`.k[data-code="${c}"]`).forEach(g=>g.classList.remove('down')));held.delete(code)}
+addEventListener('keyup',e=>{release(e.code);if(e.key==='Meta')[...held.keys()].forEach(release)});
+addEventListener('blur',()=>[...held.keys()].forEach(release));
+
+/* ---------- 指法 ---------- */
+const PRE={
+ ts:`export function fingerLoad(text: string) {
+  const load = new Array(8).fill(0);
+  for (const ch of text.toLowerCase()) {
+    const key = LAYOUT[ch];
+    if (key && key.finger !== "thumb") load[key.finger] += 1;
+  }
+  return load.map((n) => (n / text.length) * 100);
+}`,
+ sh:`#!/bin/sh
+set -eu
+for f in src/*.log; do
+  grep -E "ERROR|WARN" "$f" | awk '{print $2}' | sort | uniq -c
+done > "report-$(date +%F).txt"
+git add -p && git commit -m "fix: rotate logs"`,
+ en:`The quick brown fox jumps over the lazy dog. A split keyboard lets each forearm rest where it already is, so the wrists stay straight.`,
+ py:`jin tian xia wu san dian kai hui, tao lun fen ti jian pan de pei lie. qing ti qian kan yi xia wen dang, you wen ti zhi jie zai qun li shuo.`
+};
+const SHIFT={'~':'`','!':'1','@':'2','#':'3','$':'4','%':'5','^':'6','&':'7','*':'8','(':'9',')':'0','_':'-','+':'=','{':'[','}':']','|':'\\',':':';','"':"'",'<':',','>':'.','?':'/'};
+const at=(l,s)=>KEYS.find(k=>legend(k,l)===s);
+function lookup(ch){
+ let k;
+ if(ch===' ')return {k:at('base','空格')};
+ if(ch==='\n')return {k:at('base','⏎')};
+ if(ch==='\t')return {k:at('base','Tab')};
+ if(/[a-z0-9]/i.test(ch)) return {k:at('base',ch.toUpperCase()),shift:ch!==ch.toLowerCase()};
+ if(k=at('base',ch))return {k};
+ if(k=at('sym',ch))return {k,layer:true};
+ if(SHIFT[ch]&&(k=at('base',SHIFT[ch])))return {k,shift:true};
+ return null;
+}
+const fingerOf=k=>{if(k.r===4)return -1;const f=[0,0,1,2,3,3][k.c];return k.side==='l'?f:7-f};
+const FN=['小指','无名指','中指','食指','食指','中指','无名指','小指'];
+const FC=['var(--pink)','var(--blue)','var(--lime)','var(--ink)'];
+const fcol=f=>FC[f<4?f:7-f];
+function stats(){
+ const text=$('#txt').value;
+ const hit=new Map(), f=Array(8).fill(0); let thumb={space:0,enter:0,sym:0}, total=0, skip=0;
+ const add=k=>{hit.set(k,(hit.get(k)||0)+1);const i=fingerOf(k);if(i>=0)f[i]++;total++};
+ for(const ch of text){
+  const r=lookup(ch); if(!r){skip++;continue}
+  add(r.k);
+  if(ch===' ')thumb.space++; if(ch==='\n')thumb.enter++;
+  if(r.layer){thumb.sym++;total++}
+  if(r.shift){const s=KEYS.find(k=>k.code===(r.k.side==='l'?'ShiftRight':'ShiftLeft'));add(s)}
+ }
+ $('#total').textContent=`${total} 次按键`+(skip?`，${skip} 个字符未计`:'');
+ const svg=$('#fsvg'); svg.textContent='';
+ const m=mobile.matches, gapU=m?3.1:3.3, S=100, W=(12+gapU)*S+8;
+ const CH=m?620:430, base=CH+40, kbTop=base+(m?30:80);
+ svg.setAttribute('viewBox',`0 0 ${W} ${kbTop+6.5*S}`);
+ const colX=(side,c)=>side==='l'?4+c*S:W-4-(c+1)*S;
+ const max=Math.max(1,...f), sum=f.reduce((a,b)=>a+b,0)||1;
+ f.forEach((n,i)=>{
+  const side=i<4?'l':'r', j=i<4?i:7-i, cols=[[0,1],[2],[3],[4,5]][j];
+  const x=Math.min(...cols.map(c=>colX(side,c))), w=cols.length*S, h=n/max*(CH-90);
+  el('rect',{class:'bar',x:x+3,y:base-h,width:w-6,height:Math.max(h,3),style:`fill:${fcol(i)}`},svg);
+  const p=el('text',{class:'pc',x:x+w/2,y:base-h-18},svg);p.textContent=Math.round(n/sum*100)+(m?'':'%');
+  if(m)p.style.fontSize=w>S?'52px':'40px';
+  if(!m){el('text',{class:'fn',x:x+w/2,y:base+36},svg).textContent=(i<4?'左':'右')+FN[i]}
+ });
+ el('rect',{x:0,y:base,width:W,height:3,style:'fill:var(--ink)'},svg);
+ const kmax=Math.max(1,...hit.values());
+ for(const k of KEYS){
+  const fi=fingerOf(k);
+  const px=k.side==='l'?(k.x+AX)*S+4:(k.x-AX)*S+W-4, py=kbTop+(k.y+AY)*S;
+  const g=el('g',{transform:`translate(${px} ${py}) rotate(${k.a})`},svg);
+  const w=(k.w-1+CAP)*S,h=(k.h-1+CAP)*S,n=hit.get(k)||0;
+  const c=fi<0?'var(--ink)':fcol(fi);
+  el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:9,style:`fill:none;stroke:${fi>=0&&fi!==3&&fi!==4?(fcol(fi)==='var(--lime)'?'#6d8200':c):'var(--ink)'};stroke-width:3`},g);
+  // 色块高度与按键次数成正比，上限为键面下部 56%
+  if(n){const q=h*.56*n/kmax;el('rect',{x:-w/2+7,y:h/2-7-q,width:w-14,height:q,style:`fill:${c}`},g)}
+  const s=legend(k,'base'), t=el('text',{y:-h*.22,style:`font:600 ${s.length>1?22:32}px var(--geo);text-anchor:middle;dominant-baseline:central;fill:var(--ink)`},g);t.textContent=s;
+ }
+ const tt=thumb.space+thumb.enter+thumb.sym;
+ $('#thumbs').innerHTML=`<span>拇指<b>${total?Math.round(tt/total*100):0}%</b></span><span>空格<b>${thumb.space}</b></span><span>回车<b>${thumb.enter}</b></span><span>符号层<b>${thumb.sym}</b></span><span style="margin-left:auto;font-weight:400;font-size:14px">柱高为八指按键占比，键内色块高度为单键次数。</span>`;
+ svg.setAttribute('aria-label','八指按键占比：'+f.map((n,i)=>(i<4?'左':'右')+FN[i]+Math.round(n/sum*100)+'%').join('，'));
+}
+$('#txt').value=PRE.ts;
+$('#txt').oninput=stats;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('#txt').value=PRE[b.dataset.p];stats()});
+stats();
+
+/* ---------- 轴体 ---------- */
+const g=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+const wall=x=>x>3.8?(x-3.8)**2*900:0;
+const SW=[
+ {n:'直轴',d:'线性',c:'#ff6aa9',act:2.0,f:x=>34+5.5*x+wall(x),u:x=>29+5.3*x+wall(x)*.6},
+ {n:'坎轴',d:'段落',c:'#d4f53c',act:2.0,f:x=>36+6*x+18*g(x,1.1,.42)+wall(x),u:x=>29+5.6*x+10*g(x,.95,.42)+wall(x)*.6},
+ {n:'响轴',d:'段落有声',c:'#9aa2ff',act:2.2,f:x=>33+7*x+24*g(x,1.85,x<1.85?.55:.13)+wall(x),u:x=>28+6.4*x+7*g(x,1.5,.3)+wall(x)*.6}
+];
+$('#swn').innerHTML=SW.map(s=>`<div style="--c:${s.c}"><strong>${s.n}</strong><span>${s.d}，触发 ${s.act.toFixed(1)} mm，总行程 4.0 mm</span><b></b><small>gf</small></div>`).join('');
+const cv=$('#curve'); let tr=2, geo;
+function drawCurve(){
+ const m=mobile.matches, W=m?420:1400, H=m?520:560, L0=34,R=8,T=14,B=30;
+ cv.setAttribute('viewBox',`0 0 ${W} ${H}`);cv.textContent='';
+ const X=x=>L0+x/4*(W-L0-R), Y=f=>T+(1-(f-0)/100)*(H-T-B); geo={W,X,Y,L0,R};
+ for(let f=0;f<=100;f+=20){el('path',{d:`M${L0} ${Y(f)}H${W-R}`,stroke:'#fff','stroke-opacity':f?.18:.8},cv);el('text',{x:0,y:Y(f)+6},cv).textContent=f}
+ for(let x=0;x<=4;x++){el('path',{d:`M${X(x)} ${T}V${Y(0)+6}`,stroke:'#fff','stroke-opacity':.18},cv);el('text',{x:X(x),y:H-4,'text-anchor':x===4?'end':x?'middle':'start'},cv).textContent=x+(x===4?' mm':'')}
+ const path=fn=>{let d='';for(let i=0;i<=400;i++){const x=i/100,v=Math.min(fn(x),100);d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(v).toFixed(1)}return d};
+ for(const s of SW){
+  el('path',{d:path(s.u),fill:'none',stroke:s.c,'stroke-width':2,'stroke-dasharray':'6 6'},cv);
+  el('path',{d:path(s.f),fill:'none',stroke:s.c,'stroke-width':m?4:6,'stroke-linejoin':'round'},cv);
+  el('circle',{cx:X(s.act),cy:Y(s.f(s.act)),r:m?7:11,fill:'#27083a',stroke:s.c,'stroke-width':4},cv);
+ }
+ el('path',{id:'cur',stroke:'#fff','stroke-width':2},cv);
+ SW.forEach((s,i)=>el('rect',{id:'dot'+i,width:12,height:12,fill:'#fff'},cv));
+ setTr(tr);
+}
+function setTr(x){
+ tr=Math.max(0,Math.min(4,x));$('#tr').value=tr;$('#trO').textContent=tr.toFixed(2)+' mm';
+ $('#cur').setAttribute('d',`M${geo.X(tr)} ${geo.Y(100)}V${geo.Y(0)}`);
+ document.querySelectorAll('#swn b').forEach((b,i)=>{const v=SW[i].f(tr);b.textContent=Math.round(v);const d=$('#dot'+i);d.setAttribute('x',geo.X(tr)-6);d.setAttribute('y',geo.Y(Math.min(v,100))-6)});
+}
+const pick=e=>{const r=cv.getBoundingClientRect();const vx=(e.clientX-r.left)/r.width*geo.W;setTr((vx-geo.L0)/(geo.W-geo.L0-geo.R)*4)};
+cv.addEventListener('pointerdown',pick);cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pick(e)});
+$('#tr').oninput=e=>setTr(+e.target.value);
+drawCurve();mobile.addEventListener('change',drawCurve);
+
+/* ---------- 规格与尺寸图 ---------- */
+const pts=[];
+KEYS.filter(k=>k.side==='l').forEach(k=>{const w=(k.w-1+CAP)/2,h=(k.h-1+CAP)/2,a=k.a*Math.PI/180;
+ for(const[x,y]of[[-w,-h],[w,-h],[w,h],[-w,h]])pts.push([k.x+x*Math.cos(a)-y*Math.sin(a),k.y+x*Math.sin(a)+y*Math.cos(a)])});
+const mm=5/U; // 外壳边宽 5 mm
+const x0=Math.min(...pts.map(p=>p[0]))-mm,x1=Math.max(...pts.map(p=>p[0]))+mm,y0=Math.min(...pts.map(p=>p[1]))-mm,y1=Math.max(...pts.map(p=>p[1]))+mm;
+const wmm=Math.round((x1-x0)*U),hmm=Math.round((y1-y0)*U);
+$('#stb').innerHTML=[['键数','58，每半 29'],['单半尺寸',`${wmm} × ${hmm} mm，含外壳`],['单半重量','412 g'],['高度','前沿 21 mm，不含键帽'],['键距','19.05 mm'],['列错位','以中指列为 0：小指 7.1、无名指 2.4、食指 2.4、内侧 4.8 mm'],['拇指区','每手 5 键，旋转 0°、6°、14°、22°、30°'],['定位板','1.5 mm 阳极氧化铝'],['键帽','PBT 热升华，18 × 18 mm'],['连接','两半间 1 m 线缆，主机 USB-C；不支持蓝牙'],['固件','开源，网页改键']].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
+(()=>{
+ const d=$('#dsvg'),S=100,pad=70;
+ const W=(x1-x0)*S,H=(y1-y0)*S;
+ d.setAttribute('viewBox',`${-pad} ${-pad} ${W+pad+4} ${H+pad+4}`);
+ const root=el('g',{transform:`translate(${-x0*S} ${-y0*S})`},d);
+ const line={fill:'none',stroke:'#fff','stroke-width':2.5};
+ for(const k of KEYS.filter(k=>k.side==='l')){
+  const g=el('g',{transform:`translate(${k.x*S} ${k.y*S}) rotate(${k.a})`},root),w=(k.w-1+CAP)*S,h=(k.h-1+CAP)*S;
+  el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:9,...line},g);
+  el('path',{d:'M-9 0H9M0-9V9',...line},g); // 轴心
+ }
+ el('rect',{x:0,y:0,width:W,height:H,...line,'stroke-dasharray':'10 8'},d);
+ el('path',{d:`M0-36H${W}M0-52v32M${W}-52v32M-36 0V${H}M-52 0h32M-52 ${H}h32`,...line},d);
+ const t=(x,y,s,r)=>{const e=el('text',{x,y,fill:'#fff','text-anchor':'middle',style:'font:700 40px var(--din);paint-order:stroke;stroke:var(--blue);stroke-width:16px',transform:r?`rotate(-90 ${x} ${y})`:''},d);e.textContent=s};
+ t(W/2,-24,`${wmm} mm`);t(-24,H/2,`${hmm} mm`,true);
+})();
+
+/* ---------- 订单 ---------- */
+const order=new Map();
+document.querySelectorAll('.price button').forEach(b=>b.onclick=()=>{
+ const n=b.dataset.n;order.has(n)?order.delete(n):order.set(n,+b.dataset.y);
+ b.setAttribute('aria-pressed',order.has(n));b.textContent=order.has(n)?'移出订单':'加入订单';
+ $('#cart').textContent=order.size?`订单：${[...order.keys()].join('、')}，合计 ¥${[...order.values()].reduce((a,c)=>a+c,0).toLocaleString('en-US')}`:'订单是空的。';
+});
+})();
+</script>
+</body>
+</html>

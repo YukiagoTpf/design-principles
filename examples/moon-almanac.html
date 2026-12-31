@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月历 2027 · 朔望社</title>
+<style>
+:root{--ink:#0d1c18;--rust:#9c3b1c;--moon:#dcf3e5;--lead:#454d4c;
+--song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--num:Didot,"Bodoni 72","Bodoni MT",Georgia,serif;
+--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--moon);font:16px/1.75 var(--sans)}
+h2{font:700 clamp(44px,6vw,92px)/1.08 var(--song);margin:0;letter-spacing:.02em}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:1px solid currentColor;border-radius:0;padding:10px 20px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+a{color:inherit}
+.m{display:block}
+
+/* 首屏 */
+#hero{display:flex;height:100vh;min-height:680px;max-height:1100px}
+.spine{width:276px;flex:none;background:var(--moon);color:var(--ink);padding:24px 28px;display:flex;flex-direction:column}
+.spine nav{display:flex;justify-content:space-between;font-size:14px}
+.spine nav a{text-underline-offset:4px}
+.spine h1{margin:14px 0 0;font-weight:900;line-height:.86}
+.spine h1 span{display:block;font:900 188px/1 var(--song);writing-mode:vertical-rl;margin:0 auto;width:188px;letter-spacing:0}
+.spine h1 b{display:block;font:400 108px/.9 var(--num);letter-spacing:-.02em;text-align:center;margin-top:18px}
+.read{margin-top:auto;border-top:2px solid;padding-top:10px}
+.read .d{font:700 26px/1.3 var(--song)}
+.read .v{font:400 64px/1.05 var(--num)}
+.read .v small{font:14px var(--sans);margin-left:8px}
+.per{display:block;font-size:14px;margin-top:14px;border-top:1px solid;padding-top:8px}
+input[type=range]{width:100%;accent-color:var(--rust);margin:2px 0 0}
+#wall{flex:1;min-width:0;position:relative}
+#wall svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#wall g{cursor:pointer;outline:none}
+#wall g.ready{transition:transform .7s cubic-bezier(.6,0,.2,1)}
+
+
+/* 那一晚 */
+#night{background:var(--rust);position:relative;overflow:hidden;min-height:900px;padding:96px 6vw}
+#night .big{position:absolute;width:820px;height:820px;right:-60px;top:40px}
+#night .txt{position:relative;width:min(560px,100%)}
+#night input[type=date]{display:block;width:100%;background:none;border:0;border-bottom:3px solid var(--moon);border-radius:0;font:400 58px/1.3 var(--num);padding:4px 0;margin:40px 0 28px;color-scheme:dark}
+.pct{font:400 230px/1 var(--num);letter-spacing:-.04em;white-space:nowrap}
+.pct small{font-size:64px;letter-spacing:0}
+.pn{font:700 40px/1.4 var(--song);margin:8px 0 28px}
+
+/* 一个月 */
+#month{background:var(--moon);color:var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.left{padding:72px 48px 48px 6vw;border-right:1px solid var(--ink);display:flex;flex-direction:column}
+.mn{font:400 clamp(220px,27vw,420px)/.85 var(--num);letter-spacing:-.06em;margin:20px 0 30px}
+.facts{border-top:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.facts li{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding:9px 0;font:700 20px var(--song)}
+.tabs{display:grid;grid-template-columns:repeat(12,1fr);margin-top:auto;padding-top:32px}
+.tabs button{border:0;border-bottom:4px solid transparent;padding:6px 0;font:18px var(--num)}
+.tabs button[aria-pressed=true]{border-color:var(--rust);color:var(--rust);font-weight:700}
+.right{padding:72px 4vw 48px 32px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:18px}
+.cal .wd{font:700 17px var(--song);border-bottom:2px solid var(--ink);text-align:center;padding-bottom:8px}
+.cal button{border:0;padding:0 4px;text-align:center}
+.cal svg{width:100%;max-width:92px;margin:0 auto;display:block}
+.cal i{display:block;font:normal 20px/1.5 var(--num)}
+.cal em{font:700 14px var(--song);color:var(--rust);margin-left:6px}
+
+/* 潮 */
+#tide{background:var(--lead);padding:88px 0 56px}
+.th{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:0 6vw 40px;flex-wrap:wrap}
+.th p{max-width:30em}
+.scroll{overflow-x:auto}
+#tidesvg{display:block;width:100%;height:auto;touch-action:pan-x pan-y;cursor:crosshair}
+#tidesvg text{fill:var(--moon)}
+.tr{padding:18px 6vw 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:700 22px var(--song)}
+.tr input{flex:1;min-width:200px;accent-color:var(--moon)}
+#tout{min-width:19em}
+
+/* 抬头 */
+#look{background:var(--ink);padding:96px 6vw 80px}
+#look h2{margin-bottom:56px}
+.ev{display:grid;grid-template-columns:minmax(0,5fr) 180px minmax(0,4fr);gap:36px;align-items:center;border-top:1px solid #dcf3e566;padding:14px 0}
+.ev time{font:400 clamp(80px,11vw,168px)/1 var(--num);letter-spacing:-.04em;white-space:nowrap}
+.ev svg{width:180px;height:180px}
+.ev h3{margin:0;font:700 30px/1.4 var(--song)}
+
+/* 买 */
+#buy{background:var(--rust);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6vw;padding:88px 6vw}
+.fig{display:grid;grid-template-columns:40px minmax(0,460px);grid-template-rows:auto 40px;justify-content:center;align-content:start}
+.sheet{grid-column:2;background:var(--ink);padding:7%;aspect-ratio:7/10}
+.sheet svg{width:100%;height:auto;display:block}
+.sheet div{display:flex;justify-content:space-between;align-items:baseline;font:900 clamp(24px,3vw,44px)/1 var(--song);margin-top:6%}
+.sheet div span{font:400 1em var(--num)}
+.dv,.dh{font:15px var(--num);display:flex;align-items:center;justify-content:center;gap:10px}
+.dv{grid-column:1;grid-row:1;writing-mode:vertical-rl}
+.dh{grid-column:2;grid-row:2}
+.dv:before,.dv:after{content:"";flex:1;border-left:1px solid}
+.dh:before,.dh:after{content:"";flex:1;border-top:1px solid}
+dl{margin:36px 0 40px;display:grid;grid-template-columns:5em 1fr;border-bottom:1px solid}
+dt,dd{margin:0;border-top:1px solid;padding:10px 0}
+dt{font-family:var(--song);font-weight:700}
+.opt{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #dcf3e588;padding:12px 0;cursor:pointer}
+.opt input{accent-color:var(--moon);width:18px;height:18px;align-self:center}
+.opt b{font:700 22px var(--song)}
+.opt span{margin-left:auto;font:400 34px var(--num)}
+.go{width:100%;background:var(--moon);color:var(--ink);border:0;font:700 24px var(--song);padding:20px;margin-top:28px}
+.done{min-height:1.8em;margin-top:12px}
+footer{padding:28px 6vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+
+/* 放大 */
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--ink);color:var(--moon);overflow:hidden}
+dialog>svg{position:absolute;width:108vmin;height:108vmin;left:calc(50% - 54vmin);top:calc(50% - 54vmin)}
+dialog[open]>svg{animation:grow .6s cubic-bezier(.2,.7,.1,1)}
+@media(orientation:landscape){dialog>svg{width:min(100vw,150vh);height:min(100vw,150vh);left:calc(50% - min(50vw,75vh));top:calc(50% - min(50vw,75vh))}}
+@keyframes grow{from{transform:scale(.08)}}
+.cap{position:absolute;background:var(--ink);padding:14px 20px}
+.cap.a{left:0;top:0;font:700 clamp(24px,3vw,40px)/1.3 var(--song)}
+.cap.b{right:0;bottom:0;font:400 clamp(56px,8vw,120px)/1 var(--num);text-align:right}
+.cap.b small{display:block;font:15px var(--sans)}
+.ctl{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
+.ctl button,.x{background:var(--ink)}
+.x{position:absolute;right:14px;top:14px}
+
+@media(max-width:1100px){
+#night .big{opacity:1;width:620px;height:620px;right:-340px}
+#month,#buy{grid-template-columns:minmax(0,1fr)}
+.left{border-right:0;padding:56px 24px 24px}
+.right{padding:24px 12px 56px}
+}
+@media(max-width:700px){
+#hero{display:block;height:auto;max-height:none}
+.spine{width:auto;padding:16px 16px 12px;display:grid;grid-template-columns:1fr auto;column-gap:12px}
+.spine nav{grid-column:1/-1}
+.spine h1{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0 8px}
+.spine h1 span{writing-mode:horizontal-tb;font-size:76px;width:auto;margin:0;white-space:nowrap}
+.spine h1 b{font-size:74px;margin:0}
+.read{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;margin:0;padding-top:6px}
+.read .d{font-size:17px}.read .v{font-size:32px}.read .v small{display:none}
+.per{grid-column:1/-1;margin-top:4px}
+#wall{height:auto}
+#wall svg{position:static;display:block}
+#night{padding:56px 24px 0;min-height:0;display:flex;flex-direction:column}
+#night .big{order:1}
+#night .big{position:relative;display:block;width:150vw;height:150vw;right:auto;top:auto;margin:32px 0 -40vw 8vw}
+.pct{font-size:148px}.pct small{font-size:44px}
+#night input[type=date]{font-size:40px}
+.mn{margin:8px 0 24px;font-size:180px}
+.cal i{font-size:15px}.cal em{display:block;margin:0;font-size:12px}
+.tabs{grid-template-columns:repeat(6,1fr);order:-1;margin:0 0 20px;padding:0}.tabs button{min-height:44px}
+#tide,#look{padding-top:56px}
+.th{padding:0 24px 24px}
+#tidesvg{width:1100px}
+.tr{padding:14px 24px 0}#tout{min-width:0;width:100%}
+#look{padding-left:24px;padding-right:24px}
+.ev{grid-template-columns:minmax(0,1fr) 76px;gap:6px 16px;padding:20px 0}
+.ev time{font-size:88px}.ev svg{width:76px;height:76px}.ev div{grid-column:1/-1}
+#buy{padding:56px 24px;row-gap:48px}
+.fig{grid-template-columns:28px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#wall g.ready{transition:none}dialog[open]>svg{animation:none}}
+</style>
+
+<header id="hero">
+  <div class="spine">
+    <nav><span>朔望社</span><a href="#buy">海报与小册子</a></nav>
+    <h1 aria-label="月历 2027"><span>月历</span><b>2027</b></h1>
+    <div class="read" aria-live="polite"><div class="d" id="rd"></div><div class="v" id="rv"></div></div>
+    <label class="per">每行 <b id="pv">22</b> 天<input id="per" type="range" min="12" max="36" value="22"></label>
+  </div>
+  <div id="wall"><svg id="w" role="group" aria-label="2027 年 365 天的月相。方向键移动，回车放大"></svg></div>
+</header>
+
+<main>
+<section id="night">
+  <svg class="big" id="bm" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+  <div class="txt">
+    <h2>按日期<br>查询</h2>
+    <input id="bd" type="date" min="1900-01-01" max="2099-12-31" value="1996-06-25" aria-label="选一个日期">
+    <div aria-live="polite"><div class="pct" id="bp"></div><div class="pn" id="bn"></div></div>
+    <button id="bf">全屏显示</button>
+  </div>
+</section>
+
+<section id="month">
+  <div class="left">
+    <h2 id="mt"></h2>
+    <div class="mn" id="mn" aria-hidden="true"></div>
+    <ul class="facts" id="mf"></ul>
+    <div class="tabs" id="tabs" role="group" aria-label="选月份"></div>
+  </div>
+  <div class="right"><div class="cal" id="cal"></div></div>
+</section>
+
+<section id="tide">
+  <div class="th"><h2>全年潮差</h2><p>朔、望前后潮差最大，上弦、下弦前后最小；月亮过近地点时更大。曲线为理论引潮力，实际大潮通常晚一到两天，潮高因地形而异。</p></div>
+  <div class="scroll"><svg id="tidesvg" viewBox="0 0 1440 480" role="img" aria-label="2027 年理论潮差曲线，朔望处为峰，两弦处为谷"></svg></div>
+  <div class="tr"><output id="tout"></output><input id="tr" type="range" min="0" max="364" value="36" aria-label="沿曲线选一天"></div>
+</section>
+
+<section id="look">
+  <h2>2027 年<br>天象</h2>
+  <div id="evs"></div>
+</section>
+
+<section id="buy">
+  <figure class="fig" style="margin:0" aria-label="海报版式预览，宽 700 毫米，高 1000 毫米">
+    <div class="dv">1000 mm</div>
+    <div class="sheet"><svg id="ps" viewBox="0 0 750 1250"></svg><div>月历<span>2027</span></div></div>
+    <div class="dh">700 mm</div>
+  </figure>
+  <div>
+    <h2>规格与价格</h2>
+    <dl>
+      <dt>海报</dt><dd>700 × 1000 mm，365 个月相，每个直径约 36 mm</dd>
+      <dt>纸张</dt><dd>200 g 无涂布美术纸，哑光，可用铅笔书写</dd>
+      <dt>印色</dt><dd>三个专色，平版印刷</dd>
+      <dt>小册子</dt><dd>148 × 210 mm，40 页，锁线装。每月一个跨页，附朔望时刻表</dd>
+    </dl>
+    <form id="f">
+      <label class="opt"><input type="radio" name="o" value="海报和小册子" checked><b>海报和小册子</b><span>¥158</span></label>
+      <label class="opt"><input type="radio" name="o" value="海报"><b>海报</b><span>¥128</span></label>
+      <label class="opt"><input type="radio" name="o" value="小册子"><b>小册子</b><span>¥48</span></label>
+      <button class="go">加入购物车</button>
+      <p class="done" role="status" id="done"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>朔望社 · shuowang.example</span><span>月相按每天 20:00 北京时间计算，2027 年朔望时刻误差在一小时内</span></footer>
+
+<dialog id="dg" aria-label="放大的月相">
+  <svg id="dm" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+  <div class="cap a" id="da"></div>
+  <div class="cap b" id="db"></div>
+  <button class="x" id="dx">关闭</button>
+  <div class="ctl"><button id="dp">前一天</button><button id="dn">后一天</button></div>
+</dialog>
+
+<script>
+const RAD=Math.PI/180, SYN=29.530588853;
+function moon(ms){ // Meeus ch.47/48 主要项
+  const jd=ms/86400000+2440587.5, T=(jd+69/86400-2451545)/36525;
+  const D=(297.8501921+445267.1114034*T-.0018819*T*T)*RAD, M=(357.5291092+35999.0502909*T)*RAD, P=(134.9633964+477198.8675055*T+.0087414*T*T)*RAD;
+  const E=D/RAD+6.289*Math.sin(P)-2.100*Math.sin(M)+1.274*Math.sin(2*D-P)+.658*Math.sin(2*D)+.214*Math.sin(2*P)+.110*Math.sin(D);
+  const e=((E%360)+360)%360;
+  return {e, k:(1-Math.cos(e*RAD))/2, r:385001-20905*Math.cos(P)-3699*Math.cos(2*D-P)-2956*Math.cos(2*D)};
+}
+
+const $=i=>document.getElementById(i), DAY=864e5, C_INK='#0d1c18', C_RUST='#9c3b1c', C_MOON='#dcf3e5';
+const at=(y,m,d)=>{const t=new Date(Date.UTC(2000,m,d,12));t.setUTCFullYear(y,m,d);return t.getTime()}; // 当天 20:00 北京时间
+const PH=['朔','上弦','望','下弦'], BETWEEN=['蛾眉月','盈凸月','亏凸月','残月'], WD='日一二三四五六';
+function info(t){
+  const o=moon(t), a=moon(t-20*36e5).e, b=moon(t+4*36e5).e; // 北京时间当天 0 点与 24 点
+  const qa=Math.floor(a/90), qb=Math.floor(b/90);
+  o.ev=qa!==qb?qb%4:-1;
+  o.name=o.ev>=0?PH[o.ev]:BETWEEN[Math.floor(o.e/90)];
+  const d=new Date(t);
+  o.y=d.getUTCFullYear();o.m=d.getUTCMonth();o.d=d.getUTCDate();o.w=d.getUTCDay();o.t=t;
+  o.pc=Math.round(o.k*100);
+  o.date=`${o.m+1} 月 ${o.d} 日 周${WD[o.w]}`;
+  return o;
+}
+function path(k,e,r){const wax=e<180,rx=(r*Math.abs(1-2*k)).toFixed(2);return `M0 ${-r}A${r} ${r} 0 0 ${wax?1:0} 0 ${r}A${rx} ${r} 0 0 ${(k>.5)===wax?1:0} 0 ${-r}Z`}
+const disc=(o,r,dark=C_RUST,lit=C_MOON)=>`<circle r="${r}" fill="${dark}"/><path d="${path(o.k,o.e,r)}" fill="${lit}"/>`;
+const Y=Array.from({length:365},(_,i)=>info(at(2027,0,1+i)));
+
+/* 首屏 */
+const w=$('w'), per=$('per');
+w.innerHTML=Y.map((o,i)=>`<g tabindex="${i?-1:0}" role="button" data-i="${i}" aria-label="${o.date}，${o.name}，照亮 ${o.pc}%"><g>${disc(o,48.6)}</g></g>`).join('');
+const G=[...w.children];
+w.insertAdjacentHTML('beforeend','<text id="tail" text-anchor="end" dominant-baseline="central" fill="#dcf3e5" style="font-family:var(--song);font-weight:700">365 天</text><g id="lens" style="pointer-events:none;display:none"></g>');
+let cur=0;
+function layout(){
+  const C=+per.value, small=innerWidth<=700, rows=Math.ceil(365/C);
+  const W=$('wall').clientWidth, H=small?W/C*rows:$('wall').clientHeight;
+  const dx=W/C, dy=H/rows, s=Math.min(dx,dy);
+  // 间距横纵分开，任何列数都顶满四边
+    w.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(small)w.style.height=H+'px';else w.style.height='';
+  cell={C,s,dx,dy,W,H};if($('lens').style.display!=='none')lens(cur);
+  G.forEach((g,i)=>g.style.transform=`translate(${(i%C+.5)*dx}px,${(Math.floor(i/C)+.5)*dy}px) scale(${s/100})`);
+  $('pv').textContent=C;
+  const spare=rows*C-365, tx=$('tail'), fs=Math.min(dy*.62,spare*dx/7);
+  tx.style.display=spare>4?'':'none';
+  tx.setAttribute('x',W-dx*.3);tx.setAttribute('y',H-dy/2);tx.style.fontSize=fs+'px';
+}
+let cell;
+function lens(i){
+  const {C,s,dx,dy,W,H}=cell, R=s*1.7, cl=(v,m)=>Math.max(R+4,Math.min(m-R-4,v));
+  $('lens').style.display='';
+  $('lens').setAttribute('transform',`translate(${cl((i%C+.5)*dx,W)} ${cl((Math.floor(i/C)+.5)*dy,H)})`);
+  $('lens').innerHTML=`<circle r="${R+9}" fill="${C_INK}"/><circle r="${R+10}" fill="none" stroke="#fff" stroke-width="3"/>`+disc(Y[i],R);
+}
+const unlens=()=>$('lens').style.display='none';
+function show(i){
+  G[cur].classList.remove('on');G[cur].tabIndex=-1;cur=i;G[i].tabIndex=0;
+  const o=Y[i];$('rd').innerHTML=`${o.date}<br>${o.name}`;$('rv').innerHTML=`${o.pc}%<small>被照亮</small>`;
+}
+const pick=e=>{const g=e.target.closest('[data-i]');if(g){show(+g.dataset.i);lens(cur)}};
+w.onpointerover=pick;w.addEventListener("focusin",pick);
+w.onpointerleave=unlens;w.addEventListener("focusout",unlens);
+w.onclick=e=>{const g=e.target.closest('[data-i]');if(g)zoom(Y[+g.dataset.i].t)};
+w.onkeydown=e=>{
+  const C=+per.value, step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-C,ArrowDown:C}[e.key];
+  if(step){e.preventDefault();const n=cur+step;if(n>=0&&n<365)G[n].focus()}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom(Y[cur].t)}
+};
+if(innerWidth<=700)per.value=14;
+per.oninput=layout;
+layout();show(0);
+addEventListener('resize',layout);
+requestAnimationFrame(()=>requestAnimationFrame(()=>G.forEach(g=>g.classList.add('ready'))));
+
+/* 放大 */
+let zt=0;
+function zoom(t){
+  zt=t;const o=info(t);
+  $('dm').innerHTML=disc(o,50);
+  $('da').innerHTML=`${o.y} 年<br>${o.m+1} 月 ${o.d} 日<br>${o.name}`;
+  $('db').innerHTML=`${o.pc}%<small>被照亮，当天 20:00 北京时间</small>`;
+  if(!$('dg').open)$('dg').showModal();
+}
+$('dx').onclick=()=>$('dg').close();
+$('dp').onclick=()=>zoom(zt-DAY);$('dn').onclick=()=>zoom(zt+DAY);
+$('dg').onkeydown=e=>{if(e.key==='ArrowLeft')zoom(zt-DAY);if(e.key==='ArrowRight')zoom(zt+DAY)};
+
+/* 生日 */
+function birth(){
+  const v=$('bd').value.split('-').map(Number);
+  if(v.length!==3||v[0]<1900||v[0]>2099)return;
+  const o=info(at(v[0],v[1]-1,v[2]));
+  $('bm').innerHTML=disc(o,50,C_INK);
+  $('bp').innerHTML=`${o.pc}<small>%</small>`;
+  $('bn').textContent=o.name;
+}
+$('bd').oninput=birth;birth();
+$('bf').onclick=()=>{const v=$('bd').value.split('-').map(Number);if(v.length===3)zoom(at(v[0],v[1]-1,v[2]))};
+
+/* 一个月 */
+const CN=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+function month(m){
+  const days=Y.filter(o=>o.m===m);
+  $('mt').textContent=CN[m]+'月';
+  $('mn').textContent=m+1;
+  $('mf').innerHTML=days.filter(o=>o.ev>=0).map(o=>`<li><span>${o.name}</span><span>${o.m+1} 月 ${o.d} 日</span></li>`).join('');
+  $('cal').innerHTML=[...'一二三四五六日'].map(d=>`<div class="wd">${d}</div>`).join('')
+   +'<div></div>'.repeat((days[0].w+6)%7)
+   +days.map(o=>`<button data-t="${o.t}" aria-label="${o.date}，${o.name}，照亮 ${o.pc}%"><svg viewBox="-50 -50 100 100">${disc(o,48,C_INK,'#fbfffc').replace('<circle','<circle stroke="#0d1c18" stroke-width="2"')}</svg><i>${o.d}${o.ev>=0?`<em>${o.name}</em>`:''}</i></button>`).join('');
+  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+}
+$('tabs').innerHTML=CN.map((c,i)=>`<button aria-label="${c}月">${i+1}</button>`).join('');
+$('tabs').onclick=e=>{const i=[...$('tabs').children].indexOf(e.target);if(i>=0)month(i)};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b)zoom(+b.dataset.t)};
+month(8);
+
+/* 潮 */
+const S=.46;
+const T=Y.map(o=>{const A=(385001/o.r)**3;return Math.sqrt(A*A+S*S+2*A*S*Math.cos(2*o.e*Math.PI/180))});
+const X=i=>20+i*1400/364, TY=v=>440-(v-.4)*250;
+let line=T.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${TY(v).toFixed(1)}`).join('');
+let ts=`<path d="${line}L1420 480L20 480Z" fill="${C_MOON}"/>`;
+Y.forEach((o,i)=>{
+  if(o.ev===0||o.ev===2)ts+=`<line x1="${X(i)}" x2="${X(i)}" y1="56" y2="${TY(T[i])}" stroke="${C_MOON}" stroke-opacity=".5"/><g transform="translate(${X(i)} 40)">${disc({k:o.ev/2,e:o.ev*90},17,C_RUST)}</g>`;
+});
+CN.forEach((c,m)=>{const i=Y.findIndex(o=>o.m===m);ts+=`<line x1="${X(i)}" x2="${X(i)}" y1="462" y2="480" stroke="${C_INK}"/><text style="fill:${C_INK}" x="${X(i)+6}" y="474" font-size="15" font-family="Didot,Georgia,serif">${m+1} 月</text>`});
+$('tidesvg').innerHTML=ts+`<g id="tc"><line y1="66" y2="452" stroke="${C_RUST}" stroke-width="4"/><g id="tm"></g></g>`;
+function tide(i){
+  const o=Y[i];$('tr').value=i;
+  $('tc').firstChild.setAttribute('x1',X(i));$('tc').firstChild.setAttribute('x2',X(i));
+  $('tm').setAttribute('transform',`translate(${X(i)} ${TY(T[i])})`);$('tm').innerHTML=disc(o,22,C_RUST);
+  $('tout').textContent=`${o.date} · ${o.name} · 潮差是全年平均的 ${Math.round(T[i]/mean*100)}%`;
+}
+const mean=T.reduce((a,b)=>a+b)/T.length;
+$('tr').oninput=e=>tide(+e.target.value);
+$('tidesvg').onpointermove=$('tidesvg').onpointerdown=e=>{const r=$('tidesvg').getBoundingClientRect();tide(Math.max(0,Math.min(364,Math.round(((e.clientX-r.left)/r.width*1440-20)/1400*364))))};
+tide(36);
+
+/* 抬头看 */
+const EV=[
+ [1,6,'日环食','春节当天。环食带经过智利和阿根廷，中国不可见。'],
+ [1,20,'元宵','次日 7 时许望。'],
+ [7,2,'日全食','全食带经过西班牙南部、北非和阿拉伯半岛，最长 6 分 23 秒。'],
+ [8,15,'中秋','次日 7 时许望。'],
+ [11,13,'全年最后一次满月','14 日 0 时许望。']];
+$('evs').innerHTML=EV.map(([m,d,h,p])=>{const o=info(at(2027,m,d));return `<article class="ev"><time datetime="2027-${m+1}-${d}">${m+1}.${d}</time><svg viewBox="-50 -50 100 100" role="img" aria-label="${o.name}">${disc(o,50)}</svg><div><h3>${h}</h3><p>${p}</p></div></article>`}).join('');
+
+/* 海报 */
+$('ps').innerHTML=Y.map((o,i)=>`<g transform="translate(${(i%15)*50+25} ${Math.floor(i/15)*50+25})">${disc(o,23.4)}</g>`).join('');
+$('f').onsubmit=e=>{e.preventDefault();$('done').textContent=`已加入购物车：${new FormData(e.target).get('o')}。`};
+</script>
+</html>
