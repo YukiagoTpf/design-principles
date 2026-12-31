@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>止水 S1 头戴式降噪耳机</title>
+<style>
+:root{--y:#f4cf1d;--ink:#241238;--pink:#c4175f;--paper:#fdf7da;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+.num{font-family:"Avenir Next Condensed","DIN Alternate","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:var(--ink);color:var(--paper);font-size:14px}
+header b{font-size:18px;letter-spacing:.12em}
+nav{display:flex;gap:28px}nav a{text-decoration:none}
+
+.field{position:relative;height:clamp(380px,calc(100vh - 290px),680px);background:var(--y);touch-action:pan-y;cursor:ew-resize;user-select:none;overflow:hidden}
+.field canvas{display:block;width:100%;height:100%}
+.tag{position:absolute;top:18px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none}
+#tagOff{background:var(--ink);color:var(--y)}
+#tagOn{background:var(--y);color:var(--ink)}
+.handle{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--pink);pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;letter-spacing:2px}
+.field input{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0}
+.field:focus-within .handle i{outline:3px solid #fff}
+
+.lead{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,64px);align-items:center;padding:26px var(--pad) 30px;background:var(--paper)}
+h1{font-size:clamp(34px,4.2vw,60px);line-height:1.15;letter-spacing:.02em;white-space:nowrap}
+.lead p{max-width:30em;font-size:16px}
+.buy{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.price{font-size:36px;font-weight:600;line-height:1}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;padding:13px 30px;font-weight:600;border:0;font-size:16px;white-space:nowrap}
+
+section{padding:clamp(64px,8vw,112px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.25;margin-bottom:12px}
+.sub{max-width:36em;margin-bottom:40px}
+
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:2px solid var(--ink)}
+.stats div{padding:16px 20px 0 0}
+.stats strong{display:block;font-size:56px;line-height:1.05}
+.stats small{font-size:22px;margin-left:4px}
+
+.dark{background:var(--ink);color:var(--paper)}
+.wave{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;border-top:1px solid #6d5a85;padding:14px 0}
+.wave h3{font-size:18px}.wave span{display:block;font-size:14px;color:#cfc3dc}
+.wave svg{height:110px}
+
+.yellow{background:var(--y)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.huge{font-size:clamp(120px,22vw,300px);line-height:.82;font-weight:700}
+.huge small{font-size:.22em;margin-left:8px}
+.hours{display:grid;grid-template-columns:repeat(38,1fr);gap:3px;margin:40px 0 10px}
+.hours i{height:96px;background:var(--ink)}
+.trip{display:grid;grid-template-columns:11fr 11fr 9fr 7fr;gap:3px;font-size:14px}
+.trip div{border-top:4px solid var(--ink);padding-top:8px}
+.trip b{display:block;font-size:16px}
+
+.spec{display:grid;grid-template-columns:1fr 2fr;gap:48px}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+th,td{text-align:left;padding:13px 0;border-bottom:1px solid #cfc49a;vertical-align:top}
+th{width:10em;font-weight:600}
+.spec .buy{margin-top:28px}
+footer{padding:24px var(--pad);background:var(--ink);color:#cfc3dc;font-size:13px}
+
+@media(max-width:900px){
+ nav{display:none}
+ .field{height:440px}
+ .lead{grid-template-columns:1fr;gap:14px;padding-top:22px}
+ .spec{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:600px){
+ .stats strong{font-size:38px}.stats{font-size:13px}.stats small{font-size:16px}
+ .wave{grid-template-columns:1fr;gap:4px}.wave svg{height:72px}
+ .hours{grid-template-columns:repeat(19,1fr)}.hours i{height:44px}
+ .trip{grid-template-columns:1fr 1fr;gap:16px 8px}
+ th{width:6.5em;padding-right:8px}
+ .tag{top:auto;bottom:10px;font-size:13px;padding:4px 8px}
+ h2{text-wrap:balance}
+}
+</style>
+</head>
+<body>
+<header><b>止水 S1</b><nav><a href="#curve">降噪曲线</a><a href="#how">原理</a><a href="#battery">续航</a><a href="#spec">规格与价格</a></nav></header>
+
+<main>
+<div class="field" id="field">
+  <canvas id="cv" role="img" aria-label="40 赫兹到 10 千赫的噪声波形，分界线左侧为降噪关闭，右侧为降噪开启，开启后波形接近直线"></canvas>
+  <span class="tag" id="tagOff">降噪关 · 地铁车厢</span>
+  <span class="tag" id="tagOn">降噪开 · 最深 −48 dB</span>
+  <div class="handle" id="handle"><i>‹›</i></div>
+  <input type="range" id="range" min="0" max="100" value="46" aria-label="移动降噪开关分界线">
+</div>
+<div class="lead">
+  <h1>把地铁声压平</h1>
+  <p>止水 S1 头戴式降噪耳机。6 个麦克风，续航 38 小时，重 254 g。拖动分界线，比较开关降噪时各频率剩下多少噪声。</p>
+  <div class="buy"><span class="price num">¥1,899</span><a class="btn" href="#spec">查看配置</a></div>
+</div>
+
+<section id="curve"><div class="wrap">
+  <h2>200 Hz 附近降得最多，<span style="white-space:nowrap">达 48 dB</span></h2>
+  <p class="sub">列车、机舱和空调的轰鸣集中在低频。人声所在的 1–4 kHz 降得少一些，旁边有人叫你，仍能察觉。纵轴为降噪量（dB），越高表示挡掉越多。</p>
+  <svg id="chart" viewBox="0 0 1200 420" role="img" aria-label="降噪量随频率变化的曲线"></svg>
+  <div class="stats">
+    <div><strong class="num">48<small>dB</small></strong>200 Hz，列车行驶声</div>
+    <div><strong class="num">34<small>dB</small></strong>800 Hz，餐厅嘈杂声</div>
+    <div><strong class="num">24<small>dB</small></strong>3 kHz，近处说话声</div>
+  </div>
+</div></section>
+
+<section class="dark" id="how"><div class="wrap">
+  <h2>生成一个相反的波，和噪声相加</h2>
+  <p class="sub">耳罩内外各有麦克风采集噪声，芯片算出反相信号，由扬声器与音乐一起播放。</p>
+  <div class="wave"><div><h3>外界噪声</h3><span>麦克风采到的声音</span></div><svg data-w="noise" viewBox="0 0 900 110" preserveAspectRatio="none"></svg></div>
+  <div class="wave"><div><h3>反相信号</h3><span>扬声器发出的声音</span></div><svg data-w="anti" viewBox="0 0 900 110" preserveAspectRatio="none"></svg></div>
+  <div class="wave"><div><h3>耳朵听到的</h3><span>两者相加后的残余</span></div><svg data-w="sum" viewBox="0 0 900 110" preserveAspectRatio="none"></svg></div>
+</div></section>
+
+<section class="yellow" id="battery"><div class="wrap">
+  <div class="head">
+    <div class="huge num">38<small>小时</small></div>
+    <p class="sub">降噪开启、音量 50% 时的续航。充电 10 分钟可听 5 小时，充满约 2 小时（USB-C）。关闭降噪可听 56 小时。</p>
+  </div>
+  <div class="hours" id="hours" aria-hidden="true"></div>
+  <div class="trip">
+    <div><b>去程航班 11 小时</b>北京到伦敦</div>
+    <div><b>返程航班 11 小时</b>中途不用充电</div>
+    <div><b>通勤 9 小时</b>每天往返 1.5 小时，共 6 天</div>
+    <div><b>余下 7 小时</b>办公室或家里</div>
+  </div>
+</div></section>
+
+<section id="spec"><div class="wrap spec">
+  <div>
+    <h2>规格与价格</h2>
+    <p class="price num">¥1,899</p>
+    <p>含收纳盒、USB-C 充电线、3.5 mm 音频线。</p>
+    <div class="buy"><button class="btn" id="order" type="button">预订，1 月 15 日发货</button></div>
+    <p id="msg" role="status"></p>
+  </div>
+  <table>
+    <tr><th>佩戴方式</th><td>头戴包耳式，蛋白皮耳垫，可更换</td></tr>
+    <tr><th>重量</th><td>254 g</td></tr>
+    <tr><th>发声单元</th><td>40 mm 动圈</td></tr>
+    <tr><th>麦克风</th><td>6 个（4 个用于降噪，2 个用于通话）</td></tr>
+    <tr><th>模式</th><td>降噪、通透、关闭，左耳罩按键切换</td></tr>
+    <tr><th>连接</th><td>蓝牙 5.4，可同时连接 2 台设备；支持 AAC、LDAC、SBC</td></tr>
+    <tr><th>电池</th><td>降噪开 38 小时，降噪关 56 小时</td></tr>
+    <tr><th>防护</th><td>不防水，避免淋雨</td></tr>
+    <tr><th>颜色</th><td>墨紫、米白</td></tr>
+  </table>
+</div></section>
+</main>
+<footer>止水 S1 为虚构产品，页面数据仅作演示。降噪量随佩戴贴合度和环境而变化。</footer>
+
+<script>
+const Y='#f4cf1d',INK='#241238';
+const R=[[40,24],[60,32],[100,41],[200,48],[400,42],[800,34],[1500,27],[3000,24],[6000,29],[10000,33]];
+function red(f){for(let i=1;i<R.length;i++)if(f<=R[i][0]){const[a,p]=R[i-1],[b,q]=R[i];return p+(q-p)*Math.log(f/a)/Math.log(b/a)}return R.at(-1)[1]}
+const hz=f=>f>=1000?+(f/1000).toFixed(1)+' kHz':Math.round(f/10)*10+' Hz';
+
+/* 首屏：每一行是一个频率，右侧振幅 = 左侧 × 10^(-降噪量/20) */
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),field=document.getElementById('field'),range=document.getElementById('range');
+let W,H,split=.46,t=0;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()}
+function rows(color,gain){
+  const n=W<600?17:22,step=H/n;
+  g.strokeStyle=g.fillStyle=color;g.lineWidth=W<600?1.6:2.2;g.lineJoin='round';
+  for(let i=0;i<n;i++){
+    const f=40*Math.pow(250,i/(n-1)),y0=step*(i+.5),k=gain?Math.pow(10,-red(f)/20):1;
+    const amp=step*(i?1.05-.5*i/n:.4)*k,w=.018+.2*i/n;
+    g.beginPath();
+    for(let x=0;x<=W+2;x+=2){
+      const env=.62+.38*Math.sin(x*.011+i*2.3+t*.7);
+      const v=.6*Math.sin(x*w+i*1.7+t*3)+.3*Math.sin(x*w*2.31+i*5.1-t*2)+.22*Math.sin(x*w*4.7+i*9.2+t*4);
+      x?g.lineTo(x,y0+v*env*amp):g.moveTo(x,y0+v*env*amp);
+    }
+    g.stroke();
+  }
+  g.font='600 12px -apple-system,sans-serif';g.textBaseline='middle';
+  for(let i=1;i<n;i+=4){const s=hz(40*Math.pow(250,i/(n-1))),x=gain?W-12-g.measureText(s).width:12,y=step*(i+.5);
+    const bg=g.fillStyle;g.fillStyle=gain?INK:Y;g.fillRect(x-6,y-9,g.measureText(s).width+12,18);g.fillStyle=bg;g.fillText(s,x,y)}
+}
+function draw(){
+  const X=W*split;
+  g.fillStyle=Y;g.fillRect(0,0,W,H);
+  g.save();g.beginPath();g.rect(0,0,X,H);g.clip();rows(INK,false);g.restore();
+  g.fillStyle=INK;g.fillRect(X,0,W-X,H);
+  g.save();g.beginPath();g.rect(X,0,W-X,H);g.clip();rows(Y,true);g.restore();
+  document.getElementById('handle').style.left=X+'px';
+  const a=document.getElementById('tagOff'),b=document.getElementById('tagOn');
+  a.style.left=Math.max(8,X-a.offsetWidth-18)+'px';b.style.left=Math.min(W-b.offsetWidth-8,X+18)+'px';
+  a.hidden=split<.3;b.hidden=split>.7;
+}
+function set(v){split=Math.min(.96,Math.max(.04,v));range.value=split*100;draw()}
+const move=e=>set((e.clientX-field.getBoundingClientRect().left)/W);
+field.addEventListener('pointerdown',e=>{field.setPointerCapture(e.pointerId);move(e)});
+field.addEventListener('pointermove',e=>{if(field.hasPointerCapture(e.pointerId))move(e)});
+range.addEventListener('input',()=>set(range.value/100));
+addEventListener('resize',size);size();
+let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(field);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;(function loop(ms){if(seen&&ms-last>40){t+=.035;last=ms;draw()}requestAnimationFrame(loop)})(0)}
+
+/* 曲线图：宽窄屏分别按实际宽度绘制，字号保持不变 */
+function chart(){
+  const s=document.getElementById('chart'),w=s.clientWidth,h=w<600?300:420,l=34,r=8,top=28,b=30;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const x=f=>l+(w-l-r)*Math.log(f/40)/Math.log(250),y=d=>top+(h-top-b)*(1-d/50);
+  let o=`<rect x="${x(1000)}" y="${top}" width="${x(4000)-x(1000)}" height="${h-top-b}" fill="#f4cf1d" opacity=".45"/><text x="${x(1000)+8}" y="${h-b-10}">人声频段</text>`;
+  for(const d of[0,10,20,30,40,50])o+=`<line x1="${l}" x2="${w-r}" y1="${y(d)}" y2="${y(d)}" stroke="#241238" opacity="${d?.14:1}"/><text x="0" y="${y(d)+5}">${d}</text>`;
+  for(const f of(w<600?[40,200,800,3000,10000]:[40,100,200,400,800,1500,3000,6000,10000]))o+=`<text x="${x(f)}" y="${h-6}" text-anchor="${f==40?'start':f==10000?'end':'middle'}">${f<1000?f:f/1000+'k'}${f==40?' Hz':''}</text>`;
+  const p=R.map(([f,d])=>`${x(f)},${y(d)}`).join(' ');
+  o+=`<polygon points="${x(40)},${y(0)} ${p} ${x(10000)},${y(0)}" fill="#241238" opacity=".07"/><polyline points="${p}" fill="none" stroke="#241238" stroke-width="4" stroke-linejoin="round"/>`;
+  for(const[f,d]of[[200,48],[800,34],[3000,24]])o+=`<circle cx="${x(f)}" cy="${y(d)}" r="7" fill="#c4175f"/><text x="${x(f)}" y="${y(d)-14}" text-anchor="middle" style="font-weight:700">${d} dB</text>`;
+  s.innerHTML=o;
+}
+addEventListener('resize',chart);chart();
+
+/* 相消示意：残余按 8% 绘制 */
+const noise=x=>26*Math.sin(x*.031)+14*Math.sin(x*.083+1)+8*Math.sin(x*.19+2);
+for(const s of document.querySelectorAll('[data-w]')){
+  const k={noise:1,anti:-1,sum:.08}[s.dataset.w],c={noise:'#fdf7da',anti:'#ff6fa5',sum:'#f4cf1d'}[s.dataset.w];
+  let d='';for(let x=0;x<=900;x+=3)d+=(x?'L':'M')+x+' '+(55+k*noise(x)).toFixed(1);
+  s.innerHTML=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+}
+document.getElementById('hours').innerHTML='<i></i>'.repeat(38);
+document.getElementById('order').onclick=()=>document.getElementById('msg').textContent='这是演示页面，未接入下单系统。';
+</script>
+</body>
+</html>

@@ -1,27 +1,43 @@
 # 案例
 
-每个案例是一个 HTML 文件，下载后用浏览器打开，不需要联网。产品为虚构。
+产品均为虚构。每个案例是一个 HTML 文件，可离线打开。
+
+下面两个只给了一句需求：“给一款降噪耳机做一个产品官网”“给一款手冲咖啡电子秤做一个产品官网”。
+
+## 止水 S1，降噪耳机
+
+[在线打开](https://yukiagotpf.github.io/design-principles/examples/headphones-site.html) · [源文件](headphones-site.html)
+
+[![止水 S1，降噪耳机](../assets/headphones-site.jpg)](https://yukiagotpf.github.io/design-principles/examples/headphones-site.html)
+
+## 一注 S1，手冲咖啡秤
+
+[在线打开](https://yukiagotpf.github.io/design-principles/examples/coffee-scale-site.html) · [源文件](coffee-scale-site.html)
+
+[![一注 S1，手冲咖啡秤](../assets/coffee-scale-site.jpg)](https://yukiagotpf.github.io/design-principles/examples/coffee-scale-site.html)
+
+下面四个给了更详细的需求。
 
 ## Mortise Mono，编程等宽字体
 
-[mono-font-site.html](mono-font-site.html)
+[在线打开](https://yukiagotpf.github.io/design-principles/examples/mono-font-site.html) · [源文件](mono-font-site.html)
 
-![Mortise Mono](../assets/mono-font-site.jpg)
+[![Mortise Mono，编程等宽字体](../assets/mono-font-site.jpg)](https://yukiagotpf.github.io/design-principles/examples/mono-font-site.html)
 
 ## 对开 58，分体机械键盘
 
-[split-keyboard.html](split-keyboard.html)
+[在线打开](https://yukiagotpf.github.io/design-principles/examples/split-keyboard.html) · [源文件](split-keyboard.html)
 
-![对开 58](../assets/split-keyboard.jpg)
+[![对开 58，分体机械键盘](../assets/split-keyboard.jpg)](https://yukiagotpf.github.io/design-principles/examples/split-keyboard.html)
 
 ## 月历 2027，月相年历
 
-[moon-almanac.html](moon-almanac.html)。月相按天文公式计算。
+月相按天文公式计算。[在线打开](https://yukiagotpf.github.io/design-principles/examples/moon-almanac.html) · [源文件](moon-almanac.html)
 
-![月历 2027](../assets/moon-almanac.jpg)
+[![月历 2027，月相年历](../assets/moon-almanac.jpg)](https://yukiagotpf.github.io/design-principles/examples/moon-almanac.html)
 
 ## 静物与空间，建筑与器物展
 
-[editorial-exhibition.html](editorial-exhibition.html)。照片为 AI 生成。
+照片为 AI 生成。[在线打开](https://yukiagotpf.github.io/design-principles/examples/editorial-exhibition.html) · [源文件](editorial-exhibition.html)
 
-![静物与空间](../assets/editorial-exhibition.jpg)
+[![静物与空间，建筑与器物展](../assets/editorial-exhibition.jpg)](https://yukiagotpf.github.io/design-principles/examples/editorial-exhibition.html)

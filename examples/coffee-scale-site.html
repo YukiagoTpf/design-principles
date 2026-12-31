@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一注 S1 手冲咖啡电子秤</title>
+<style>
+:root{--paper:#f3f5f7;--ink:#14161c;--water:#2447e6;--hot:#ffd23a;--mute:#555b69;--line:#c9ced8;
+--num:"DIN Alternate","Bahnschrift","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.75 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-break:strict}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+a{color:inherit}
+.pad{padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
+
+/* 首屏 */
+.hero{height:100vh;height:100svh;min-height:620px;max-height:1100px;display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:28px;height:64px;font-size:14px;flex:none}
+nav b{font-size:18px;margin-right:auto}
+nav a{text-decoration:none}
+nav .buy{background:var(--ink);color:#fff;padding:6px 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex:none;padding-top:8px}
+.read{font-size:clamp(96px,17vw,250px);line-height:.82;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.read small{font-size:.28em;margin-left:.1em;letter-spacing:0}
+.side{text-align:right}
+h1{font-size:clamp(22px,2.6vw,36px);line-height:1.35}
+.side p{color:var(--mute);margin-top:6px}
+.meta{display:flex;justify-content:flex-end;gap:28px;margin-top:14px}
+.meta div{font-size:13px;color:var(--mute);line-height:1.3}
+.meta strong{display:block;font:700 36px/1.1 var(--num);color:var(--ink);font-variant-numeric:tabular-nums}
+.plot{position:relative;flex:1;min-height:240px;margin-top:20px;cursor:ew-resize;touch-action:pan-y}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--hot);border:4px solid var(--ink);transform:translate(-50%,-50%);pointer-events:none}
+.phase{position:absolute;bottom:10px;background:var(--ink);padding:4px 10px;color:#fff;font-size:13px;line-height:1.4;pointer-events:none;white-space:nowrap}
+.phase b{display:block;font-size:16px}
+.bar{background:var(--ink);color:#fff;display:flex;gap:18px;align-items:center;height:64px;flex:none;font-size:13px}
+.bar button{font:inherit;background:var(--hot);color:var(--ink);border:0;padding:6px 0;width:76px;cursor:pointer;font-weight:700;flex:none}
+input[type=range]{flex:1;min-width:0;accent-color:var(--hot)}
+.bar span{white-space:nowrap}
+
+section{padding-top:104px;padding-bottom:104px}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.3;margin-bottom:12px}
+.lead{max-width:34em;color:var(--mute)}
+
+/* 精度 */
+.res{background:var(--water);color:#fff}
+.res .lead{color:#dfe5ff}
+.digits{font:700 clamp(130px,31vw,460px)/.9 var(--num);margin:40px 0 24px;white-space:nowrap}
+.digits em{font-style:normal;color:var(--hot)}
+.drops{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.drops i{aspect-ratio:1;background:#fff;border-radius:50%}
+.drops i:nth-child(-n+1){background:var(--hot)}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:14px;flex-wrap:wrap}
+
+/* 配方 */
+table{width:100%;border-collapse:collapse;margin-top:40px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:18px 0 18px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:400;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{font-family:var(--num),"PingFang SC";font-size:22px}
+td:first-child{font:700 18px "PingFang SC","Microsoft YaHei",sans-serif}
+td svg{display:block;width:100%;min-width:180px;height:56px;margin-left:auto}
+td.g{width:34%}
+
+/* 尺寸 */
+.body{background:var(--ink);color:#fff}
+.body .lead{color:#b9bfcc}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:64px;margin-top:48px;align-items:start}
+.two>*{min-width:0}
+.draw{width:100%;height:auto;display:block}
+.draw text{fill:#b9bfcc;font:14px var(--num),"PingFang SC"}
+dl>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #3a3e49}
+dt{color:#b9bfcc}dd{text-align:right}
+
+.order{background:var(--hot);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.price{font:700 clamp(96px,16vw,220px)/.85 var(--num)}
+.price small{font-size:.3em}
+.btn{display:inline-block;margin-top:24px;background:var(--ink);color:#fff;padding:14px 44px;text-decoration:none;font-weight:700}
+footer{font-size:13px;color:var(--mute);padding-top:24px;padding-bottom:24px}
+
+@media(max-width:760px){
+nav a:not(.buy){display:none}
+.top{flex-direction:column;align-items:stretch}
+.side{text-align:left}.meta{justify-content:space-between;gap:12px}
+.hero{max-height:none;min-height:700px}
+.plot{min-height:200px}
+.phase{font-size:11px}.phase b{font-size:13px}.phase span{display:none}
+.bar{gap:10px}.bar .hint{display:none}
+section{padding-top:64px;padding-bottom:64px}
+.drops{grid-template-columns:repeat(10,1fr)}
+.two{grid-template-columns:1fr;gap:32px}
+thead{display:none}
+table,tbody,tr,td{display:block;width:100%}
+tr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:16px 0}
+td{border:0;padding:0;text-align:left;font-size:19px}
+td[data-l]::before{content:attr(data-l);display:block;font:12px "PingFang SC";color:var(--mute)}
+td:first-child,td.g{grid-column:1/-1;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="pad"><b>一注 S1</b><a href="#res">精度</a><a href="#recipe">冲煮方案</a><a href="#spec">规格</a><a class="buy" href="#order">购买</a></nav>
+  <div class="top pad">
+    <div class="read n" aria-live="off"><span id="w">140.0</span><small>g</small></div>
+    <div class="side">
+      <h1>看着曲线注水的<span class="nw">手冲咖啡秤</span></h1>
+      <p>重量、时间、流速同屏显示，精度 <span class="nw">0.1 g</span></p>
+      <div class="meta">
+        <div>冲煮时间<strong id="t">1:15</strong></div>
+        <div>流速 g/s<strong id="f">0.0</strong></div>
+        <div>粉水比<strong id="r">1:9.3</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="plot" id="plot">
+    <svg viewBox="0 0 150 260" preserveAspectRatio="none" role="img" aria-label="注水重量随时间上升的曲线">
+      <path id="ghost" fill="#d5dcf7"/>
+      <path id="done" fill="#2447e6"/>
+    </svg>
+    <div class="phase" style="left:9%"><b>闷蒸</b><span>0:00 起，注到 40 g</span></div>
+    <div class="phase" style="left:31%"><b>第一段</b><span>0:45 起，注到 140 g</span></div>
+    <div class="phase" style="left:61%"><b>第二段</b><span>1:30 起，注到 240 g</span></div>
+    <div class="cursor" id="cur"></div><div class="dot" id="dot"></div>
+  </div>
+  <div class="bar pad">
+    <button id="play">播放</button>
+    <span class="hint">拖动查看一次 15 g 粉的冲煮</span>
+    <input id="range" type="range" min="0" max="150" step="0.5" value="112" aria-label="冲煮时间（秒）">
+    <span class="n">2:30</span>
+  </div>
+</header>
+
+<section class="res pad" id="res">
+  <h2>最小读数 0.1 g</h2>
+  <p class="lead">大约两滴水的重量。称豆时多一粒、少一粒都能看到，注水时读数每秒刷新 20 次。</p>
+  <div class="digits">15.<em>0</em></div>
+  <div class="drops" id="drops" aria-hidden="true"></div>
+  <div class="cap"><span>100 个圆点合计 10 g，黄色的一个是 0.1 g</span><span>量程 2000 g，误差 ±0.1 g（500 g 以内）</span></div>
+</section>
+
+<section class="pad" id="recipe">
+  <h2>内置三套冲煮方案</h2>
+  <p class="lead">选定后，屏幕给出目标曲线，实际注水叠在上面。也可以把自己冲的一杯存为新方案，最多 12 套。</p>
+  <table>
+    <thead><tr><th>方案</th><th>目标曲线（同一时间轴，0–3:00）</th><th>粉量 g</th><th>水量 g</th><th>水温 ℃</th><th>总时间</th></tr></thead>
+    <tbody>
+      <tr><td>三段式</td><td class="g"><svg viewBox="0 0 180 250" preserveAspectRatio="none"><path fill="#2447e6" d="M0 250L10 210H45L70 110H90L115 10H150V250Z"/></svg></td><td data-l="粉量 g">15.0</td><td data-l="水量 g">240</td><td data-l="水温 ℃">92</td><td data-l="总时间">2:30</td></tr>
+      <tr><td>一刀流</td><td class="g"><svg viewBox="0 0 180 250" preserveAspectRatio="none"><path fill="#2447e6" d="M0 250L8 220H30L75 25H120V250Z"/></svg></td><td data-l="粉量 g">15.0</td><td data-l="水量 g">225</td><td data-l="水温 ℃">90</td><td data-l="总时间">2:00</td></tr>
+      <tr><td>4:6 法</td><td class="g"><svg viewBox="0 0 180 250" preserveAspectRatio="none"><path fill="#2447e6" d="M0 250L10 200H45L55 130H90L100 70H120L130 10H150L155 -50H180V250Z" transform="translate(0 50) scale(1 .8)"/></svg></td><td data-l="粉量 g">20.0</td><td data-l="水量 g">300</td><td data-l="水温 ℃">91</td><td data-l="总时间">3:00</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="body pad" id="spec">
+  <h2>尺寸与规格</h2>
+  <p class="lead">秤面放得下 V60 02 号滤杯和分享壶，整机厚 28 mm，可放进意式机接水盘上方。</p>
+  <div class="two">
+    <svg class="draw" viewBox="0 0 520 540" role="img" aria-label="俯视图：宽 130 毫米，长 160 毫米">
+      <rect x="60" y="20" width="390" height="480" rx="24" fill="none" stroke="#fff" stroke-width="2"/>
+      <circle cx="255" cy="215" r="174" fill="none" stroke="#6d7382" stroke-dasharray="5 6"/>
+      <text x="255" y="215" text-anchor="middle">滤杯与分享壶放置区</text>
+      <rect x="90" y="405" width="330" height="70" fill="#2447e6"/>
+      <text x="110" y="450" style="fill:#fff;font-size:30px">1:15</text>
+      <text x="400" y="450" text-anchor="end" style="fill:#fff;font-size:30px">140.0 g</text>
+      <path d="M60 522H450M60 514v16M450 514v16M482 20V500M474 20h16M474 500h16" stroke="#ffd23a" fill="none"/>
+      <rect x="220" y="512" width="70" height="20" fill="#14161c"/><text x="255" y="527" text-anchor="middle">130 mm</text>
+      <text x="494" y="260" text-anchor="middle" transform="rotate(90 494 260)">160 mm</text>
+    </svg>
+    <dl>
+      <div><dt>量程与分度</dt><dd>0.1–2000 g / 0.1 g</dd></div>
+      <div><dt>刷新率</dt><dd>20 Hz</dd></div>
+      <div><dt>计时</dt><dd>注水自动开始，可手动</dd></div>
+      <div><dt>电池</dt><dd>1600 mAh，约 30 小时</dd></div>
+      <div><dt>充电</dt><dd>USB-C，约 2 小时充满</dd></div>
+      <div><dt>防护</dt><dd>IPX4 防泼溅，不可水洗</dd></div>
+      <div><dt>重量</dt><dd>390 g</dd></div>
+      <div><dt>包装内</dt><dd>秤、硅胶隔热垫、充电线</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="order pad" id="order">
+  <div><h2>一注 S1</h2><p>石墨黑。两年质保，签收后 7 天内可无理由退货。</p><a class="btn" href="#order" id="buy">预订一台</a><p id="msg" role="status"></p></div>
+  <div class="price"><small>¥</small>469</div>
+</section>
+<footer class="pad">一注为虚构产品，页面中的参数与价格仅作演示。</footer>
+
+<script>
+const K=[[0,0],[10,40],[45,40],[70,140],[90,140],[115,240],[150,240]];
+const $=id=>document.getElementById(id);
+const at=t=>{for(let i=1;i<K.length;i++){const[a,x]=K[i-1],[b,y]=K[i];if(t<=b)return{w:x+(y-x)*(t-a)/(b-a),f:(y-x)/(b-a)}}return{w:240,f:0}};
+const Y=w=>260-w;
+const path=t=>"M0 260"+K.filter(k=>k[0]<t).map(([a,w])=>`L${a} ${Y(w)}`).join("")+`L${t} ${Y(at(t).w)}V260Z`;
+$("ghost").setAttribute("d",path(150));
+let T=112,timer;
+function set(t){
+  T=Math.max(0,Math.min(150,t));const{w,f}=at(T);
+  $("w").textContent=w.toFixed(1);
+  $("t").textContent=Math.floor(T/60)+":"+String(Math.floor(T%60)).padStart(2,"0");
+  $("f").textContent=f.toFixed(1);
+  $("r").textContent="1:"+(w/15).toFixed(1);
+  $("done").setAttribute("d",path(T));
+  $("cur").style.left=T/1.5+"%";
+  $("dot").style.left=T/1.5+"%";$("dot").style.top=Y(w)/2.6+"%";
+  $("range").value=T;
+}
+function stop(){clearInterval(timer);timer=0;$("play").textContent="播放"}
+$("play").onclick=()=>{if(timer)return stop();if(T>=150)set(0);$("play").textContent="暂停";timer=setInterval(()=>{set(T+.5);if(T>=150)stop()},50)};
+$("range").oninput=e=>{stop();set(+e.target.value)};
+const P=$("plot"),drag=e=>{const r=P.getBoundingClientRect();stop();set((e.clientX-r.left)/r.width*150)};
+P.onpointerdown=e=>{P.setPointerCapture(e.pointerId);drag(e)};
+P.onpointermove=e=>{if(e.buttons)drag(e)};
+$("drops").innerHTML="<i></i>".repeat(100);
+$("buy").onclick=e=>{e.preventDefault();$("msg").textContent="演示页面，未接入下单。"};
+set(T);
+</script>
+</body>
+</html>

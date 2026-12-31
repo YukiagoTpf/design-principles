@@ -13,13 +13,14 @@ license: MIT
 ## 主干
 
 1. **先排优先级**。定下受众、媒介和唯一的主角，再动手。目的变了，版式就该变。
-2. **先有秩序，再加变化**。对齐和分组立住后，只让一个主角破格。处处强调等于没有强调。
-3. **距离表达关系**：组内 < 条目之间 < 模块之间。
-4. **看得清靠明度差，先看见靠鲜艳**。正文、表格、图表先保证前者；整页转灰度就能检查。
-5. **颜色乱，多半是明度和纯度在乱**，不是颜色太多。锁住一个色调再换色相。
-6. **版式、字体、配色、图像指向同一种气质**。风格不像，通常是其中一项在唱反调。
-7. **没有好照片，就用真实内容当主角**：界面、数据、代码、大字。不要用简陋图形冒充照片。
-8. **印刷的毫米和磅值不能直接当像素**。比例和规律可以搬，数值以真实渲染为准。
+2. **官网、产品页、海报先想画面，再写代码**。需求没说长什么样时，最先冒出来的多半是"米色底、左边标题、右边圆角产品图"，做什么都是它。从产品本身的数值、单元或规律里找一个能撑满首屏的图形，见 [visual-idea](references/emphasis/visual-idea.md)。
+3. **先有秩序，再加变化**。对齐和分组立住后，只让一个主角破格。处处强调等于没有强调。
+4. **距离表达关系**：组内 < 条目之间 < 模块之间。
+5. **看得清靠明度差，先看见靠鲜艳**。正文、表格、图表先保证前者；整页转灰度就能检查。
+6. **颜色乱，多半是明度和纯度在乱**，不是颜色太多。锁住一个色调再换色相。
+7. **版式、字体、配色、图像指向同一种气质**。风格不像，通常是其中一项在唱反调。
+8. **没有好照片，就用真实内容当主角**：界面、数据、代码、大字。不要用简陋图形冒充照片。
+9. **印刷的毫米和磅值不能直接当像素**。比例和规律可以搬，数值以真实渲染为准。
 
 ## 从哪里进树
 
@@ -30,10 +31,10 @@ license: MIT
 | 数据看板、监控 | `medium/web-page` `data/engineering-charts` `data/wide-tables` `color/legibility` |
 | 数据报告 | `data/charts` `data/tables` `medium/long-form` `styles/trustworthy` |
 | 一张表 | `data/tables`，列多或可交互时加 `data/wide-tables` |
-| 开发者工具官网 | `medium/web-page` `image/without-photos` `type/code` `styles/trustworthy` |
-| 产品官网、落地页 | `medium/web-page` `layout/information-priority` `image/without-photos`，加一片 `styles/` |
+| 开发者工具官网 | `emphasis/visual-idea` `medium/web-page` `image/without-photos` `type/code` |
+| 产品官网、落地页 | `emphasis/visual-idea` `styles/typographic` `color/harmony` `medium/web-page` |
 | 幻灯片、企划书 | `medium/slides-and-briefs` `emphasis/scale-contrast` `data/charts` |
-| 海报、活动主图 | `medium/poster` `emphasis/focal-point` `type/display-titles`，加一片 `styles/` |
+| 海报、活动主图 | `emphasis/visual-idea` `medium/poster` `emphasis/focal-point` `type/display-titles`，加一片 `styles/` |
 | 长文、技术文档 | `medium/long-form` `type/body-text` `type/mixed-scripts` |
 
 **改旧东西**，按症状进 `fix/`，每一行是"症状、根因、改法"，不够再顺着文末链接看原理。
@@ -51,6 +52,7 @@ license: MIT
 - [balance-and-proportion](references/layout/balance-and-proportion.md)：视觉重量、对称、分栏比例
 
 ### emphasis 强调
+- [visual-idea](references/emphasis/visual-idea.md)：官网和海报的首屏画面从哪来
 - [scale-contrast](references/emphasis/scale-contrast.md)：标题和正文差多大、字级阶梯
 - [focal-point](references/emphasis/focal-point.md)：八种制造焦点的办法、按钮放哪
 - [expressive-techniques](references/emphasis/expressive-techniques.md)：动感、抠图、质感、减法，以及何时失控

@@ -56,7 +56,7 @@ Copy the `skills/design-principles` folder into your agent's skills directory. M
 
 ## Scope
 
-48 short notes; the agent reads the few a task needs. Interaction patterns and motion are not covered.
+49 short notes; the agent reads the few a task needs. Interaction patterns and motion are not covered.
 
 ## Sources
 
