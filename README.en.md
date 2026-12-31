@@ -41,7 +41,7 @@ agy plugin install https://github.com/YukiagoTpf/design-principles
 ### Grok
 
 ```bash
-grok plugin install YukiagoTpf/design-principles
+grok plugin install YukiagoTpf/design-principles --trust
 ```
 
 ### Pi
